@@ -1,0 +1,367 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как записывать встречи Microsoft Teams — mono</title><meta name="description" content="4 способа записи встреч Teams без бота — работает даже без прав администратора M365. Сравнение с Copilot и решение проблем."><link rel="canonical" href="https://mono-ai.uk/ru/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/how-to-record-microsoft-teams"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/how-to-record-microsoft-teams"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Как записывать встречи Microsoft Teams"><meta property="og:description" content="4 способа записи встреч Teams без бота — работает даже без прав администратора M365. Сравнение с Copilot и решение проблем."><meta property="article:published_time" content="2026-03-18T00:00:00Z"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Как записывать встречи Microsoft Teams",
+ "description": "4 способа записи встреч Teams без бота — работает даже без прав администратора M365. Сравнение с Copilot и решение проблем.",
+ "datePublished": "2026-03-18",
+ "dateModified": "2026-03-18",
+ "author": {
+  "@type": "Person",
+  "name": "Daniil Lefanov",
+  "url": "https://mono-ai.uk/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "mono",
+  "url": "https://mono-ai.uk/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://mono-ai.uk/logo-black.png"
+  }
+ },
+ "url": "https://mono-ai.uk/ru/blog/how-to-record-microsoft-teams",
+ "inLanguage": "ru"
+}</script><link rel="preload" href="/assets/fonts/04ce1a617b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/749b501ebd.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/85d49d5968.woff2" as="font" type="font/woff2" crossorigin><style>/* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* latin-ext */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/b29c6c9254.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/85d49d5968.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} </style><script>(function(){var u=navigator.userAgent||"",t=navigator.maxTouchPoints||0,m=/iPhone|iPad|iPod|Android|Mobi|IEMobile|Opera Mini|webOS|BlackBerry|Silk|KaiOS/i.test(u)||(t>1&&/Macintosh/.test(u))||(t>0&&matchMedia("(pointer:coarse) and (hover:none)").matches&&!/Windows NT|X11|CrOS/.test(u)&&Math.min(screen.width,screen.height)<900);if(m)document.documentElement.classList.add("touchonly")})()</script><script>(function(){try{var t=localStorage.getItem("mono-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><link rel="stylesheet" href="/assets/site.ffd74a47.css"><script>(function(){var L=["de", "en", "es", "fr", "ru", "zh"],cur="ru",P="/blog/how-to-record-microsoft-teams",D="en",G={"RU": "ru", "BY": "ru", "KZ": "ru", "KG": "ru", "DE": "de", "AT": "de", "CH": "de", "FR": "fr", "BE": "fr", "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es", "CN": "zh", "TW": "zh", "HK": "zh"},K="mono-lang",s=null;function go(l){if(l!==cur&&L.indexOf(l)>=0)location.replace((l===D?"":"/"+l)+P+location.search+location.hash)}try{s=localStorage.getItem(K)}catch(e){}if(s){go(s);return}if(cur!==D)return;var n=navigator.languages||[navigator.language||D];for(var i=0;i<n.length;i++){var c=(n[i]||"").toLowerCase().split("-")[0];if(L.indexOf(c)>=0){go(c);return}}fetch("/cdn-cgi/trace").then(function(r){return r.text()}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);if(m&&G[m[1]])go(G[m[1]])}).catch(function(){})})()</script><script>(function(){var LS=null,SS=null;try{LS=localStorage;SS=sessionStorage}catch(e){}if(location.search.indexOf("optout")>-1){try{LS.setItem("_ma_optout","1")}catch(e){}return}if(LS&&LS.getItem("_ma_optout"))return;var h=location.hostname,env=/^(www\.)?mono-ai\.uk$/.test(h)?"production":/preview/.test(h)?"preview":"local";var test=!!(LS&&LS.getItem("_ma_test")),send=env==="production"||test,phOn=env!=="local"||test;var p=new URLSearchParams(location.search),r=document.referrer||"",EU="AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");var q=[];window.ma=function(){q.push(arguments)};window.maVid="";window.maUtm={};window.maMode="";!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);function banner(){function show(){var c=document.getElementById("consent");if(!c)return;c.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});c.addEventListener("click",function(e){var x=e.target.closest("[data-consent]");if(!x)return;var v=x.dataset.consent;try{LS.setItem("mono-consent",v)}catch(er){}if(v==="yes"&&window.maUpgrade)window.maUpgrade();try{var P=window.maPH||window.posthog;if(P&&P.capture)P.capture("consent_choice",{choice:v})}catch(er){}c.classList.remove("in");setTimeout(function(){c.hidden=true},250)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()}function boot(cc,svid,ssid){var eu=!cc||EU.indexOf(cc)>=0,ch=null;try{ch=LS&&LS.getItem("mono-consent")}catch(e){}var full=!!(LS&&SS&&(!eu||ch==="yes"));if(eu&&!ch&&LS)banner();window.maMode=full?"full":"cookieless";function keepLanding(){try{if(SS.getItem("_ma_ref")===null)SS.setItem("_ma_ref",/^https?:\/\/(www\.)?[^/]*mono-ai\.uk/.test(r)?"":r);r=SS.getItem("_ma_ref")||"";for(var k in t)if(t[k])SS.setItem("_ma_"+k,t[k])}catch(e){}}var t={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=p.get(k)||"";if(full){if(x)SS.setItem("_ma_"+k,x);else x=SS.getItem("_ma_"+k)||""}t[k]=x});window.maUtm=t;var ids={cookieless:1};function fullIds(){var uv=p.get("_ma_vid");if(uv&&/^[a-z0-9]{8,16}$/i.test(uv))LS.setItem("_ma_vid",uv);var v=LS.getItem("_ma_vid");if(!v&&svid){v=svid;LS.setItem("_ma_vid",v)}if(!v){v=crypto.randomUUID().replace(/-/g,"").slice(0,12);LS.setItem("_ma_vid",v)}var s=SS.getItem("_ma_sid");if(!s&&ssid){s=ssid;SS.setItem("_ma_sid",s)}if(!s){s=crypto.randomUUID().replace(/-/g,"").slice(0,12);SS.setItem("_ma_sid",s)}ids={session_id:s,visitor_id:v};window.maVid=v}if(full){fullIds();keepLanding()}else window.maVid=svid||"";var u="https://t.mono-ai.uk/api/event";function ma(e,o){if(!send)return;var d=Object.assign({event_name:e,page_path:location.pathname,label:null,platform:null,value:null,utm_source:t.utm_source,utm_medium:t.utm_medium,utm_campaign:t.utm_campaign,utm_content:t.utm_content,utm_term:t.utm_term,referrer:r,screen_width:screen.width},ids,o||{});if(navigator.sendBeacon)navigator.sendBeacon(u,JSON.stringify(d));else fetch(u,{method:"POST",body:JSON.stringify(d),keepalive:true})}window.ma=ma;ma("pageview");q.forEach(function(a){ma.apply(null,a)});function cfg(f){var c={api_host:"https://eu.i.posthog.com",ui_host:"https://eu.posthog.com",defaults:"2025-05-24",autocapture:true,capture_pageleave:true,disable_surveys:true,advanced_disable_feature_flags:true};if(f){c.persistence="localStorage+cookie";c.session_recording={maskAllInputs:true}}else{c.cookieless_mode="always";c.disable_session_recording=true}return c}function props(){return{ma_vid:window.maVid,site_env:env,site_lang:document.documentElement.lang,geo_mode:window.maMode,geo:cc||""}}if(phOn){posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(full));posthog.register(props())}window.maUpgrade=function(){if(window.maMode==="full"||!LS||!SS)return;window.maMode="full";fullIds();keepLanding();if(phOn){try{posthog.opt_out_capturing();var f=posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(true),"f")||posthog.f;if(f){f.register(props());window.maPH=f}}catch(e){}}}}var ov=env!=="production"&&/^[A-Z]{2}$/i.test(p.get("geo")||"")?p.get("geo").toUpperCase():"";var done=false;function go(cc,v,s){if(done)return;done=true;boot(ov||cc,v,s)}setTimeout(function(){go("","")},1500);fetch("https://t.mono-ai.uk/api/vid",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){go((j.cc||"").toUpperCase(),j.vid||"",j.sid||"")}).catch(function(){go("","")})})()</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.8 16.6a1 1 0 0 0 1.2-.3l.4-.5A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.4 6.4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
+<div class="site"><header class="bnav"><a class="brandrow" href="/ru/" aria-label="mono, главная"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/ru/blog/">Блог</a><a class="btn primary sm" href="/ru/#download">Скачать</a></header><main><article class="post"><a class="back" href="/ru/blog/">← блог</a><header><span class="article-category">[Гайд]</span>
+            <h1 class="article-title">Как записывать встречи Microsoft Teams</h1>
+            <p class="article-meta">18 мар 2026 · 8 мин чтения · Автор: Daniil Lefanov</p>
+            <p class="article-disclosure">Раскрытие информации: mono — наш продукт. Мы включили его в это руководство и постарались быть объективными, но вы должны знать, что у нас есть заинтересованность.</p></header><div class="pbody"><div class="tldr">
+                <p class="tldr-label">Кратко</p>
+                <ul>
+                    <li><strong>Лучший выбор:</strong> mono — без бота, локальная AI-транскрипция, $50 единоразово</li>
+                    <li><strong>Лучший бесплатный:</strong> OBS Studio — без бота, требует настройки, без транскрипции</li>
+                    <li><strong>Встроенный (видимый):</strong> Встроенная запись Teams — уведомляет всех, требует лицензию M365</li>
+                    <li><strong>На основе бота:</strong> Otter.ai, Fireflies, Fathom — видимый бот присоединяется к встрече</li>
+                </ul>
+            </div>
+
+            <nav class="toc">
+                <p class="toc-title">В этом руководстве</p>
+                <ul>
+                    <li><a href="#comparison">Быстрое сравнение</a></li>
+                    <li><a href="#mono">Способ 1: mono (Рекомендуемый)</a></li>
+                    <li><a href="#obs">Способ 2: OBS Studio (Бесплатно)</a></li>
+                    <li><a href="#builtin">Способ 3: Встроенная запись Teams</a></li>
+                    <li><a href="#bots">Способ 4: Записывающие боты</a></li>
+                    <li><a href="#copilot">Teams vs Copilot vs сторонние инструменты</a></li>
+                    <li><a href="#troubleshooting">Устранение проблем с записью</a></li>
+                    <li><a href="#permissions">Разрешения на запись Teams</a></li>
+                    <li><a href="#legal">Правовые аспекты</a></li>
+                </ul>
+            </nav>
+
+            <h2 id="comparison">Быстрое сравнение</h2>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Метод</th>
+                            <th>Цена</th>
+                            <th>Бот/Видимый?</th>
+                            <th>Транскрипция</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="mono-row">
+                            <td>mono</td>
+                            <td>$50 единоразово</td>
+                            <td>Нет</td>
+                            <td>Да (локально)</td>
+                        </tr>
+                        <tr>
+                            <td>OBS Studio</td>
+                            <td>Бесплатно</td>
+                            <td>Нет</td>
+                            <td>Нет</td>
+                        </tr>
+                        <tr>
+                            <td>Встроенный Teams</td>
+                            <td>Лицензия M365</td>
+                            <td>Показывается уведомление</td>
+                            <td>Да (облако)</td>
+                        </tr>
+                        <tr>
+                            <td>Otter.ai</td>
+                            <td>$16.99/mo</td>
+                            <td>Да (бот присоединяется)</td>
+                            <td>Да (облако)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="mono">Метод 1: mono (Рекомендуется)</h2>
+
+            <p>mono записывает Teams, захватывая аудио непосредственно с аудиовыхода вашего компьютера. Никакой бот не присоединяется к встрече, никакое уведомление о записи не появляется для других участников, и ваше аудио никогда не покидает ваш компьютер. Это делает его идеальным для записи встреч, где у вас нет прав администратора или вы хотите сохранить заметки конфиденциальными.</p>
+
+            <p>После остановки записи mono транскрибирует разговор локально, используя AI, который работает полностью на вашем компьютере. Транскрипция включает идентификацию говорящих — mono определяет разные голоса и помечает их по всей транскрипции.</p>
+
+            <h3>Как записывать Teams с помощью mono</h3>
+
+            <ol class="steps-list">
+                <li>Скачайте mono с <a href="/ru/">mono-ai.uk</a> и установите</li>
+                <li>Откройте mono и нажмите кнопку Запись, чтобы начать запись</li>
+                <li>Присоединитесь к встрече Microsoft Teams как обычно</li>
+                <li>Участвуйте во встрече как обычно</li>
+                <li>Когда встреча закончится, нажмите Стоп в mono</li>
+                <li>Дождитесь завершения автоматической транскрипции</li>
+                <li>Просмотрите транскрипцию с метками говорящих и временными метками</li>
+            </ol>
+
+            <figure class="article-figure">
+                <img src="images/ms-teams-mono-how-to-start-recording.png" alt="Запись встречи в Microsoft Teams с помощью mono: нажмите кнопку записи, чтобы начать" loading="lazy">
+                <figcaption>Нажмите кнопку записи в mono, чтобы начать запись встречи в Teams</figcaption>
+            </figure>
+
+            <p>mono работает как с настольным приложением Teams, так и с Teams в браузере. Он захватывает всё, что воспроизводится через ваши динамики или наушники, поэтому вы получите аудио всех участников в высоком качестве. Вы можете искать по всем вашим записям по ключевым словам, что упрощает поиск конкретных обсуждений или задач.</p>
+
+            <p><strong>Плюсы:</strong> Нет видимого бота, нет уведомления участников, локальная AI-транскрипция с идентификацией говорящих, работает без прав администратора, записи с поиском, единоразовая оплата $50 без подписки.</p>
+
+            <p><strong>Минусы:</strong> Платное ПО (одна бесплатная запись доступна для пробы перед покупкой).</p>
+
+            <h2 id="obs">Метод 2: OBS Studio (Бесплатно)</h2>
+
+            <p>OBS Studio — это бесплатная программа с открытым исходным кодом для записи экрана, которая может захватывать системный звук и опционально ваш экран. Она не присоединяется к встрече Teams как участник, поэтому полностью невидима для других. OBS популярна среди стримеров, но отлично подходит и для записи звонков Teams.</p>
+
+            <p>Основное ограничение в том, что OBS выводит необработанные аудио или видео файлы без транскрипции. Вам нужно будет обработать запись самостоятельно, если хотите текст с возможностью поиска.</p>
+
+            <h3>Как записывать Teams с OBS</h3>
+
+            <ol class="steps-list">
+                <li>Скачайте OBS Studio с obsproject.com и установите</li>
+                <li>Откройте OBS и перейдите в Настройки → Аудио</li>
+                <li>Установите «Аудио рабочего стола» на ваше устройство воспроизведения (динамики или наушники)</li>
+                <li>В главном окне нажмите + под Источниками</li>
+                <li>Добавьте источник «Захват аудиовыхода» для записи только аудио</li>
+                <li>Опционально добавьте «Захват окна» и выберите Microsoft Teams для видео</li>
+                <li>Нажмите «Начать запись» перед присоединением к встрече Teams</li>
+                <li>Присоединитесь и участвуйте во встрече Teams</li>
+                <li>Нажмите «Остановить запись» когда встреча закончится</li>
+                <li>Найдите запись в папке вывода (обычно Видео)</li>
+            </ol>
+
+            <figure class="article-figure">
+                <img src="images/obs-how-to-record-teams.webp" alt="Запись Microsoft Teams в OBS Studio: добавьте источник «Audio Output Capture» и нажмите «Start Recording»" loading="lazy">
+                <figcaption>Добавьте в OBS источник «Audio Output Capture» и нажмите «Start Recording»</figcaption>
+            </figure>
+
+            <p><strong>Плюсы:</strong> Полностью бесплатная и с открытым исходным кодом, нет видимого бота, может записывать видео с захватом окна, высокая настраиваемость с расширенными аудио настройками.</p>
+
+            <p><strong>Минусы:</strong> Требует начальной настройки, нужно вручную начинать и останавливать запись для каждой встречи, без транскрипции — производит только необработанные аудио/видео файлы.</p>
+
+            <h2 id="builtin">Метод 3: Встроенная запись Teams</h2>
+
+            <p>Microsoft Teams имеет встроенную функцию записи, но со значительными ограничениями. Вам нужна лицензия Microsoft 365 Business Basic, Business Standard или Enterprise. Организатор встречи или кто-то из той же организации должен начать запись. Все участники видят уведомление «Запись началась» — нет способа записывать незаметно.</p>
+
+            <p>Записи хранятся в OneDrive (для встреч вне канала) или SharePoint (для встреч канала). По умолчанию они доступны 120 дней до истечения срока. Teams также предлагает живую транскрипцию, но она требует дополнительного лицензирования и настройки администратором.</p>
+
+            <h3>Как использовать встроенную запись Teams</h3>
+
+            <ol class="steps-list">
+                <li>Присоединитесь или начните встречу Microsoft Teams</li>
+                <li>Нажмите три точки (Дополнительные действия) в элементах управления встречей</li>
+                <li>Выберите «Начать запись» из меню</li>
+                <li>Всем участникам появляется уведомление о начале записи</li>
+                <li>По завершении нажмите Дополнительные действия → Остановить запись</li>
+                <li>Найдите запись в чате встречи или в вашем OneDrive</li>
+            </ol>
+
+            <figure class="article-figure">
+                <img src="images/ms-teams-how-to-start-recording.png" alt="Меню записи в Microsoft Teams: нажмите «More», затем «Start recording»" loading="lazy">
+                <figcaption>В Teams нажмите «More» (три точки) → «Record and transcribe» → «Start recording»</figcaption>
+            </figure>
+
+            <p><strong>Плюсы:</strong> Не нужно дополнительное ПО, включает облачную транскрипцию на поддерживаемых планах, записи сохраняются в OneDrive/SharePoint с возможностью совместного доступа, интеграция с экосистемой Microsoft 365.</p>
+
+            <p><strong>Минусы:</strong> Требуется лицензия M365 Business/Enterprise, видимое уведомление для всех участников, записи истекают через 120 дней по умолчанию, хранятся в облаке (проблема конфиденциальности для некоторых), требуется администратор для включения транскрипции.</p>
+
+            <h2 id="bots">Метод 4: Записывающие устройства на основе бота (Otter.ai, Fireflies, Fathom)</h2>
+
+            <p>Такие инструменты, как Otter.ai, Fireflies и Fathom, работают, присоединяясь к вашей встрече Teams как бот-участник. Бот появляется в списке участников с именем типа «Notetaker от Otter.ai» или «Fireflies.ai Notetaker». Ваше аудио загружается на их серверы для транскрипции.</p>
+
+            <p>Эти инструменты предлагают командные функции, интеграции с CRM и AI-генерируемые резюме. Однако все на встрече видят бота, что может быть проблематично при звонках с клиентами или конфиденциальных обсуждениях. Некоторые организации полностью блокируют этих ботов.</p>
+
+            <p><strong>Плюсы:</strong> Простая настройка, высококачественная транскрипция, AI-резюме и задачи, функции командной работы, интеграции с Salesforce, HubSpot и другими инструментами.</p>
+
+            <p><strong>Минусы:</strong> Бот виден всем участникам, аудио загружается на сторонние облачные серверы, ежемесячные платежи ($10–30/месяц), может быть заблокирован IT-политиками, создаёт неловкость на встречах с клиентами.</p>
+
+            <h2 id="copilot">Teams vs Copilot vs сторонние инструменты</h2>
+
+            <p>Microsoft Copilot в Teams (часть дополнения Copilot для Microsoft 365 за $30/месяц) предоставляет AI-сводки встреч, пункты действий и транскрипцию в реальном времени. Однако Copilot не заменяет запись встреч — он дополняет её. Вам по-прежнему нужна включённая запись Teams для захвата полной встречи.</p>
+
+            <p><strong>Ключевое отличие:</strong> Copilot генерирует сводки из встроенной транскрипции Teams, тогда как сторонние боты (Otter.ai, Fireflies) присоединяются к вашей встрече как участники. Начиная с мая 2026 года, Microsoft ограничивает доступ сторонних ботов к встречам Teams через их API, подталкивая организации к нативным инструментам.</p>
+
+            <p><strong>Почему это важно:</strong> Если вы полагаетесь на записывающие боты, вы можете потерять доступ, когда Microsoft введёт эти ограничения. Локальные инструменты записи, такие как mono, работают независимо от API Microsoft — они захватывают системный звук напрямую, поэтому продолжат работать независимо от изменений политики.</p>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Функция</th>
+                            <th>Teams встроенный</th>
+                            <th>+ Copilot</th>
+                            <th>Сторонние боты</th>
+                            <th>Локально (mono)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Запись</td>
+                            <td>Да (облако)</td>
+                            <td>Да (облако)</td>
+                            <td>Да (облако)</td>
+                            <td>Да (локально)</td>
+                        </tr>
+                        <tr>
+                            <td>Транскрипция</td>
+                            <td>Требуется админ</td>
+                            <td>В реальном времени</td>
+                            <td>В реальном времени</td>
+                            <td>Локальный AI</td>
+                        </tr>
+                        <tr>
+                            <td>AI-сводки</td>
+                            <td>Нет</td>
+                            <td>Да</td>
+                            <td>Да</td>
+                            <td>Скоро</td>
+                        </tr>
+                        <tr>
+                            <td>Видимость</td>
+                            <td>Все уведомлены</td>
+                            <td>Все уведомлены</td>
+                            <td>Бот виден</td>
+                            <td>Не виден</td>
+                        </tr>
+                        <tr>
+                            <td>Расположение данных</td>
+                            <td>Облако Microsoft</td>
+                            <td>Облако Microsoft</td>
+                            <td>Облако третьей стороны</td>
+                            <td>Ваше устройство</td>
+                        </tr>
+                        <tr>
+                            <td>Изменения май 2026</td>
+                            <td>Не затронуто</td>
+                            <td>Не затронуто</td>
+                            <td>Заблокировано</td>
+                            <td>Не затронуто</td>
+                        </tr>
+                        <tr>
+                            <td>Стоимость</td>
+                            <td>Лицензия M365</td>
+                            <td>+$30/месяц</td>
+                            <td>$10-30/месяц</td>
+                            <td>$50 единоразово</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="troubleshooting">Устранение проблем с записью</h2>
+
+            <p>Запись не работает в Teams? Вот самые распространённые проблемы и способы их решения:</p>
+
+            <p><strong>«Начать запись» неактивна:</strong> Это происходит, когда ваш администратор отключил запись, у вас нет необходимой лицензии M365 (Business Basic или выше), или вы участник, а не организатор/докладчик. Попросите вашего IT-администратора проверить центр администрирования Teams → Политики собраний → Настройки записи.</p>
+
+            <p><strong>Запись останавливается или не сохраняется:</strong> Проверьте квоту хранилища OneDrive/SharePoint. Записи Teams требуют доступного облачного хранилища. Если хранилище заполнено, запись может остановиться посреди встречи или не обработаться. Освободите место или обратитесь в IT для увеличения квоты.</p>
+
+            <p><strong>Транскрипция недоступна:</strong> Транскрипция требует включения администратором в центре администрирования Teams и доступна только на определённых языках. Перейдите в Настройки → Субтитры и транскрипции, чтобы проверить, включена ли она для вашей учётной записи.</p>
+
+            <p><strong>Не удаётся скачать запись:</strong> После окончания встречи записи требуют времени на обработку (обычно 5-30 минут). Если прошло более часа, попробуйте выйти и снова войти в Teams. Также проверьте чат встречи или SharePoint/OneDrive — записи появляются в разных местах в зависимости от типа встречи.</p>
+
+            <p><strong>Плохое качество звука в записи:</strong> Teams записывает именно то, что получает. Если у участников плохое соединение или они используют динамики ноутбука вместо наушников, запись это отразит. Для важных встреч попросите участников использовать гарнитуры и стабильное интернет-соединение.</p>
+
+            <p><strong>Нужно записать без этих ограничений?</strong> Локальные инструменты, такие как mono, полностью обходят систему разрешений Teams — они захватывают звук на системном уровне, поэтому работают независимо от вашей роли в Teams, политик администратора или уровня лицензии. Вы получите запись, даже если вы просто участник без прав на запись.</p>
+
+            <h2 id="permissions">Права на запись Teams</h2>
+
+            <p>Microsoft Teams имеет конкретные политики о том, кто может записывать:</p>
+
+            <p><strong>Организаторы и со-организаторы:</strong> Всегда могут начать запись, если это разрешено администратором.</p>
+
+            <p><strong>Докладчики:</strong> Могут записывать, если организатор даёт разрешение или политика администратора позволяет.</p>
+
+            <p><strong>Участники:</strong> Не могут использовать встроенную запись, но могут использовать сторонние инструменты, такие как mono или OBS.</p>
+
+            <p><strong>Внешние гости:</strong> Не могут использовать встроенную запись. Сторонние инструменты работают независимо от вашей роли на встрече.</p>
+
+            <h2>Запись видео vs только аудио</h2>
+
+            <p>Встречи Teams включают видео, но вам не всегда нужна видеозапись:</p>
+
+            <p><strong>Только аудио (mono):</strong> Захватывает разговор с автоматической транскрипцией. Часто достаточно, так как большинство записей для документации, а не визуальной справки. Файлы маленькие и с поиском.</p>
+
+            <p><strong>Полная видеозапись (OBS/встроенный Teams):</strong> Захватывает видео участников или демонстрацию экрана. Полезно для обучающих сессий, презентаций с визуальным контентом или когда нужно сослаться на показанное. Файлы намного больше.</p>
+
+            <h2 id="legal">Юридические аспекты</h2>
+
+            <p>Перед записью встреч Teams поймите юридические требования:</p>
+
+            <p><strong>Согласие одной стороны:</strong> Многие юрисдикции разрешают записывать встречи, в которых вы участвуете, без уведомления других.</p>
+
+            <p><strong>Согласие всех сторон:</strong> Некоторые регионы требуют согласия всех. Это включает Калифорнию, Иллинойс (BIPA), Германию и другие области.</p>
+
+            <p>Многие организации имеют внутренние политики, требующие раскрытия при записи. Проверьте руководящие принципы вашей компании и учитывайте характер встречи — внутренние командные стендапы имеют другие ожидания, чем звонки с клиентами или собеседования.</p>
+
+            <h2>Советы по записи встреч Teams</h2>
+
+            <div class="tip-box">
+                <p><strong>Используйте наушники</strong> для предотвращения эха и обратной связи. <strong>Закройте другие приложения</strong>, которые могут издавать звуки уведомлений. <strong>Протестируйте настройку</strong> перед важными встречами с быстрой записью.</p>
+            </div>
+
+            <p><strong>Проверьте уровни звука:</strong> Сделайте короткую тестовую запись, чтобы убедиться, что все участники слышны. В Teams иногда бывают непоследовательные уровни громкости между говорящими.</p>
+
+            <p><strong>Стабильное соединение:</strong> Плохой интернет влияет на качество звука Teams, что влияет на качество записи. По возможности используйте проводное соединение для важных встреч.</p>
+
+            <p><strong>Настольное приложение vs браузер:</strong> Оба работают со сторонними инструментами записи. Настольное приложение обычно имеет лучшее качество звука и меньшую задержку.</p>
+
+            <h2>Какой метод использовать?</h2>
+
+            <p><strong>Нужна транскрипция без бота?</strong> mono записывает локально и автоматически транскрибирует без чьего-либо ведома. Лучше всего для личных заметок, звонков по продажам или когда у вас нет прав на запись.</p>
+
+            <p><strong>Хотите бесплатно и не нужна транскрипция?</strong> OBS Studio надёжна, но требует настройки и производит необработанные файлы.</p>
+
+            <p><strong>Есть лицензия M365 и прозрачность устраивает?</strong> Встроенная запись Teams проще всего, если вы организатор и все ожидают запись.</p>
+
+            <p><strong>Команда с потребностями интеграции CRM?</strong> Инструменты на основе бота, такие как Fathom или Otter.ai, предлагают командные функции и интеграции, но все видят бота и ваше аудио уходит на их серверы.</p>
+
+            <p><strong>Запись как гость или внешний участник?</strong> mono или OBS — ваши единственные варианты — встроенная запись Teams недоступна для внешних пользователей.</p>
+
+            <div class="cta"><span class="wm">mono</span><p><b>$50 один раз, навсегда ваше.</b> Незаметно записывает любой звонок на Windows и Mac. Попробуйте бесплатно на первой встрече.</p><a class="btn primary" href="/ru/#download">Скачать</a></div>
+
+            <section class="related-articles">
+                <h2 class="related-title">Связанные руководства</h2>
+                <div class="related-grid">
+                    <a href="how-to-record-zoom-calls" class="related-card">
+                        <h3 class="related-card-title">Как записывать звонки Zoom</h3>
+                        <p class="related-card-desc">4 способа записать встречи Zoom без присоединения бота.</p>
+                    </a>
+                    <a href="how-to-record-google-meet" class="related-card">
+                        <h3 class="related-card-title">Как записать Google Meet</h3>
+                        <p class="related-card-desc">4 способа записать Google Meet без присоединения бота.</p>
+                    </a>
+                    <a href="otter-ai-alternatives-2026" class="related-card">
+                        <h3 class="related-card-title">Альтернативы Otter.ai в 2026</h3>
+                        <p class="related-card-desc">Сравнение Otter, Fireflies, Fathom и других записывающих устройств для встреч.</p>
+                    </a>
+                    <a href="ai-meeting-privacy-lawsuits-2026" class="related-card">
+                        <h3 class="related-card-title">Судебные иски к AI-записывающим устройствам</h3>
+                        <p class="related-card-desc">Почему AI-боты для встреч сталкиваются с юридическими проблемами в 2026 году.</p>
+                    </a>
+                </div>
+            </section></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/ru/" aria-label="mono, главная"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/ru/blog/">Блог</a><a href="/privacy">Конфиденциальность</a><a href="/refund">Возврат</a><a href="/terms">Условия</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="Тема" title="Тема"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>Авто</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>Светлая</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>Тёмная</span></button></li></ul></details><details class="langpick"><summary aria-label="Язык"><svg class="ic"><use href="#i-globe"/></svg><span>Русский</span></summary><ul><li><a href="/blog/how-to-record-microsoft-teams" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/how-to-record-microsoft-teams" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/how-to-record-microsoft-teams" data-lang="es" hreflang="es">Español</a></li><li><a href="/fr/blog/how-to-record-microsoft-teams" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/how-to-record-microsoft-teams" data-lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="/zh/blog/how-to-record-microsoft-teams" data-lang="zh" hreflang="zh">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>Мы используем cookies, чтобы видеть, как пользуются сайтом.</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">ОК</button><button type="button" class="cno" data-consent="no">Без cookies</button></div></div><script src="/assets/site.10b9e9ad.js" defer></script></body></html>

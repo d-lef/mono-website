@@ -1,0 +1,302 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>如何通过本地模型每年节省$300的AI订阅费 — mono</title><meta name="description" content="本地运行AI，告别月费。本地LLM、转录和图像生成。"><link rel="canonical" href="https://mono-ai.uk/zh/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/save-on-ai-subscriptions-local-models"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/save-on-ai-subscriptions-local-models"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="如何通过本地模型每年节省$300的AI订阅费"><meta property="og:description" content="本地运行AI，告别月费。本地LLM、转录和图像生成。"><meta property="article:published_time" content="2026-03-11T00:00:00Z"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "如何通过本地模型每年节省$300的AI订阅费",
+ "description": "本地运行AI，告别月费。本地LLM、转录和图像生成。",
+ "datePublished": "2026-03-11",
+ "dateModified": "2026-03-11",
+ "author": {
+  "@type": "Person",
+  "name": "Daniil Lefanov",
+  "url": "https://mono-ai.uk/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "mono",
+  "url": "https://mono-ai.uk/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://mono-ai.uk/logo-black.png"
+  }
+ },
+ "url": "https://mono-ai.uk/zh/blog/save-on-ai-subscriptions-local-models",
+ "inLanguage": "zh"
+}</script><link rel="preload" href="/assets/fonts/04ce1a617b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/749b501ebd.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/85d49d5968.woff2" as="font" type="font/woff2" crossorigin><style>/* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* latin-ext */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/b29c6c9254.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/85d49d5968.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} </style><script>(function(){var u=navigator.userAgent||"",t=navigator.maxTouchPoints||0,m=/iPhone|iPad|iPod|Android|Mobi|IEMobile|Opera Mini|webOS|BlackBerry|Silk|KaiOS/i.test(u)||(t>1&&/Macintosh/.test(u))||(t>0&&matchMedia("(pointer:coarse) and (hover:none)").matches&&!/Windows NT|X11|CrOS/.test(u)&&Math.min(screen.width,screen.height)<900);if(m)document.documentElement.classList.add("touchonly")})()</script><script>(function(){try{var t=localStorage.getItem("mono-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><link rel="stylesheet" href="/assets/site.ffd74a47.css"><script>(function(){var L=["de", "en", "es", "fr", "ru", "zh"],cur="zh",P="/blog/save-on-ai-subscriptions-local-models",D="en",G={"RU": "ru", "BY": "ru", "KZ": "ru", "KG": "ru", "DE": "de", "AT": "de", "CH": "de", "FR": "fr", "BE": "fr", "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es", "CN": "zh", "TW": "zh", "HK": "zh"},K="mono-lang",s=null;function go(l){if(l!==cur&&L.indexOf(l)>=0)location.replace((l===D?"":"/"+l)+P+location.search+location.hash)}try{s=localStorage.getItem(K)}catch(e){}if(s){go(s);return}if(cur!==D)return;var n=navigator.languages||[navigator.language||D];for(var i=0;i<n.length;i++){var c=(n[i]||"").toLowerCase().split("-")[0];if(L.indexOf(c)>=0){go(c);return}}fetch("/cdn-cgi/trace").then(function(r){return r.text()}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);if(m&&G[m[1]])go(G[m[1]])}).catch(function(){})})()</script><script>(function(){var LS=null,SS=null;try{LS=localStorage;SS=sessionStorage}catch(e){}if(location.search.indexOf("optout")>-1){try{LS.setItem("_ma_optout","1")}catch(e){}return}if(LS&&LS.getItem("_ma_optout"))return;var h=location.hostname,env=/^(www\.)?mono-ai\.uk$/.test(h)?"production":/preview/.test(h)?"preview":"local";var test=!!(LS&&LS.getItem("_ma_test")),send=env==="production"||test,phOn=env!=="local"||test;var p=new URLSearchParams(location.search),r=document.referrer||"",EU="AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");var q=[];window.ma=function(){q.push(arguments)};window.maVid="";window.maUtm={};window.maMode="";!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);function banner(){function show(){var c=document.getElementById("consent");if(!c)return;c.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});c.addEventListener("click",function(e){var x=e.target.closest("[data-consent]");if(!x)return;var v=x.dataset.consent;try{LS.setItem("mono-consent",v)}catch(er){}if(v==="yes"&&window.maUpgrade)window.maUpgrade();try{var P=window.maPH||window.posthog;if(P&&P.capture)P.capture("consent_choice",{choice:v})}catch(er){}c.classList.remove("in");setTimeout(function(){c.hidden=true},250)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()}function boot(cc,svid,ssid){var eu=!cc||EU.indexOf(cc)>=0,ch=null;try{ch=LS&&LS.getItem("mono-consent")}catch(e){}var full=!!(LS&&SS&&(!eu||ch==="yes"));if(eu&&!ch&&LS)banner();window.maMode=full?"full":"cookieless";function keepLanding(){try{if(SS.getItem("_ma_ref")===null)SS.setItem("_ma_ref",/^https?:\/\/(www\.)?[^/]*mono-ai\.uk/.test(r)?"":r);r=SS.getItem("_ma_ref")||"";for(var k in t)if(t[k])SS.setItem("_ma_"+k,t[k])}catch(e){}}var t={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=p.get(k)||"";if(full){if(x)SS.setItem("_ma_"+k,x);else x=SS.getItem("_ma_"+k)||""}t[k]=x});window.maUtm=t;var ids={cookieless:1};function fullIds(){var uv=p.get("_ma_vid");if(uv&&/^[a-z0-9]{8,16}$/i.test(uv))LS.setItem("_ma_vid",uv);var v=LS.getItem("_ma_vid");if(!v&&svid){v=svid;LS.setItem("_ma_vid",v)}if(!v){v=crypto.randomUUID().replace(/-/g,"").slice(0,12);LS.setItem("_ma_vid",v)}var s=SS.getItem("_ma_sid");if(!s&&ssid){s=ssid;SS.setItem("_ma_sid",s)}if(!s){s=crypto.randomUUID().replace(/-/g,"").slice(0,12);SS.setItem("_ma_sid",s)}ids={session_id:s,visitor_id:v};window.maVid=v}if(full){fullIds();keepLanding()}else window.maVid=svid||"";var u="https://t.mono-ai.uk/api/event";function ma(e,o){if(!send)return;var d=Object.assign({event_name:e,page_path:location.pathname,label:null,platform:null,value:null,utm_source:t.utm_source,utm_medium:t.utm_medium,utm_campaign:t.utm_campaign,utm_content:t.utm_content,utm_term:t.utm_term,referrer:r,screen_width:screen.width},ids,o||{});if(navigator.sendBeacon)navigator.sendBeacon(u,JSON.stringify(d));else fetch(u,{method:"POST",body:JSON.stringify(d),keepalive:true})}window.ma=ma;ma("pageview");q.forEach(function(a){ma.apply(null,a)});function cfg(f){var c={api_host:"https://eu.i.posthog.com",ui_host:"https://eu.posthog.com",defaults:"2025-05-24",autocapture:true,capture_pageleave:true,disable_surveys:true,advanced_disable_feature_flags:true};if(f){c.persistence="localStorage+cookie";c.session_recording={maskAllInputs:true}}else{c.cookieless_mode="always";c.disable_session_recording=true}return c}function props(){return{ma_vid:window.maVid,site_env:env,site_lang:document.documentElement.lang,geo_mode:window.maMode,geo:cc||""}}if(phOn){posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(full));posthog.register(props())}window.maUpgrade=function(){if(window.maMode==="full"||!LS||!SS)return;window.maMode="full";fullIds();keepLanding();if(phOn){try{posthog.opt_out_capturing();var f=posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(true),"f")||posthog.f;if(f){f.register(props());window.maPH=f}}catch(e){}}}}var ov=env!=="production"&&/^[A-Z]{2}$/i.test(p.get("geo")||"")?p.get("geo").toUpperCase():"";var done=false;function go(cc,v,s){if(done)return;done=true;boot(ov||cc,v,s)}setTimeout(function(){go("","")},1500);fetch("https://t.mono-ai.uk/api/vid",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){go((j.cc||"").toUpperCase(),j.vid||"",j.sid||"")}).catch(function(){go("","")})})()</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.8 16.6a1 1 0 0 0 1.2-.3l.4-.5A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.4 6.4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
+<div class="site"><header class="bnav"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/zh/blog/">博客</a><a class="btn primary sm" href="/zh/#download">下载</a></header><main><article class="post"><a class="back" href="/zh/blog/">← 博客</a><header><span class="article-category">[指南]</span>
+            <h1 class="article-title">如何通过本地模型每年节省$300的AI订阅费</h1>
+            <p class="article-meta">2026年3月11日 · 阅读时间10分钟 · 作者：Daniil Lefanov</p></header><div class="pbody"><p>AI订阅费累积得很快。ChatGPT Plus每月$20。Claude Pro每月$20。GitHub Copilot每月$10。Otter.ai每月$17。如果你使用多个AI工具，每年很容易就花费300-$500在这些服务上——而对于许多任务，这些现在完全可以在你自己的电脑上运行。</p>
+
+            <p>这个转变悄然发生。开源模型变得优秀。Apple Silicon让本地推理变得快速。一个不断增长的工具生态系统现在让你可以运行写作、编程、转录和图像生成的AI，无需将数据发送到云端或支付月费。</p>
+
+            <p>本指南涵盖2026年你实际可以在本地运行什么、需要什么硬件，以及本地模型真正能匹配（或超越）云端同类产品的地方。</p>
+
+            <div class="tldr">
+                <p class="tldr-label">概要</p>
+                <ul>
+                    <li><strong>会议转录：</strong>本地 AI 达到云端质量——mono（一次性$50）vs Otter.ai（$200/年）</li>
+                    <li><strong>写作/聊天：</strong>通过Ollama使用Llama 3、Gemma、Mistral——免费，8GB RAM即可运行</li>
+                    <li><strong>代码补全：</strong>Continue.dev + 本地模型——免费 vs Copilot（$100/年）</li>
+                    <li><strong>图像生成：</strong>Stable Diffusion——免费 vs Midjourney（$120/年）</li>
+                    <li><strong>回本周期：</strong>大多数配置在2-4个月内回本</li>
+                </ul>
+            </div>
+
+            <h2>AI订阅的真实成本</h2>
+
+            <p>让我们算算一个典型的"AI增强"工作流程每年要花多少钱：</p>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>服务</th>
+                            <th>月费</th>
+                            <th>年费</th>
+                            <th>你得到什么</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ChatGPT Plus</td>
+                            <td>$20</td>
+                            <td>$240</td>
+                            <td>GPT-4，写作辅助</td>
+                        </tr>
+                        <tr>
+                            <td>Claude Pro</td>
+                            <td>$20</td>
+                            <td>$240</td>
+                            <td>Claude，长上下文</td>
+                        </tr>
+                        <tr>
+                            <td>GitHub Copilot</td>
+                            <td>$10</td>
+                            <td>$100</td>
+                            <td>代码补全</td>
+                        </tr>
+                        <tr>
+                            <td>Otter.ai Pro</td>
+                            <td>$17</td>
+                            <td>$200</td>
+                            <td>会议转录</td>
+                        </tr>
+                        <tr>
+                            <td>Midjourney</td>
+                            <td>$10</td>
+                            <td>$120</td>
+                            <td>图像生成</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td><strong>总计</strong></td>
+                            <td><strong>$77</strong></td>
+                            <td><strong>$900</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>不是每个人都用所有这些。但即使是一个适度的组合——比如ChatGPT Plus和Otter.ai——每年也要$440。这是真金白银，而这些功能越来越多地存在于免费的本地替代方案中。</p>
+
+            <h2>向本地AI的转变</h2>
+
+            <p>这不仅仅是省钱——这是AI部署方式的根本性转变。数据说明一切：</p>
+
+            <p><strong>市场增长：</strong>AI推理市场预计将从2025年的1060亿美元增长到2030年的2550亿美元。仅设备端推理芯片在2026年就将超过500亿美元。移动端设备LLM正从2024年的19.2亿美元增长到2033年的168亿美元。</p>
+
+            <p><strong>采用转变：</strong>具备AI能力的PC将在2026年达到55%的市场份额，高于2025年的31%。本地运行的推理工作负载已从2023年占所有AI计算的33%增长到2025年的50%，预计2026年将达到66%。</p>
+
+            <figure class="article-figure">
+                <img src="images/local-ai-market-growth.png" alt="2023 至 2030 年本地 AI 推理市场增长图表" loading="lazy">
+                <figcaption>向设备端AI的转变：推理工作负载从云端转向本地</figcaption>
+            </figure>
+
+            <p>与此同时，云API定价在2025-2026年随着竞争加剧下降了60-80%。结果：在考虑订阅疲劳和隐私问题之前，本地AI就已经在成本上具有竞争力。</p>
+
+            <h2>2026年本地实际能运行什么</h2>
+
+            <p>本地AI已经走了很长的路。以下是在消费级硬件上真正有效的：</p>
+
+            <h3>1. 会议转录（替代Otter.ai）</h3>
+
+            <p><strong>工具：</strong>本地转录（mono、MacWhisper或whisper.cpp）</p>
+
+            <p>OpenAI的Whisper模型完全在本地运行，匹配云端转录质量。它支持95+种语言，能很好地处理口音，并产生准确的时间戳。</p>
+
+            <p><strong>mono</strong>将本地转录与说话人识别、语义搜索和录音界面捆绑在一起——本质上是Otter.ai的本地替代品。它一次性收费$50，而Otter是$200/年，所以大约3个月就能回本。</p>
+
+            <figure class="article-figure">
+                <img src="images/mono-ai-profiles.png" alt="mono 的 AI 配置文件，使用本地模型进行转录" loading="lazy">
+                <figcaption>mono的AI配置文件：在本地模型（免费）或云API之间选择</figcaption>
+            </figure>
+
+            <div class="tip-box">
+                <p><strong>节省：</strong>与Otter.ai、Fireflies或类似服务相比，每年节省150-$200。</p>
+            </div>
+
+            <h3>2. 写作和聊天（替代ChatGPT Plus）</h3>
+
+            <p><strong>工具：</strong>Ollama、LM Studio或Jan</p>
+
+            <p>运行本地LLM过去需要技术设置。现在你下载一个应用，选择一个模型，然后开始聊天。2026年最佳选择：</p>
+
+            <ul>
+                <li><strong>Llama 3 8B：</strong>Meta的开放模型，非常适合通用任务</li>
+                <li><strong>Gemma 2 9B：</strong>Google的高效模型，在有限RAM上表现出色</li>
+                <li><strong>Mistral 7B：</strong>推理能力强，在大多数机器上运行快速</li>
+                <li><strong>Qwen 2.5：</strong>特别擅长编程任务</li>
+            </ul>
+
+            <p>对于日常写作——电子邮件、头脑风暴、摘要、问答——这些模型处理了人们使用ChatGPT的80-90%。剩下的10-20%（前沿推理、超长文档）仍然有利于云端模型。</p>
+
+            <div class="tip-box">
+                <p><strong>节省：</strong>如果完全替代ChatGPT Plus，每年节省$240。许多用户保留免费的ChatGPT层级用于偶尔的复杂任务，日常使用本地模型。</p>
+            </div>
+
+            <h3>3. 代码补全（替代GitHub Copilot）</h3>
+
+            <p><strong>工具：</strong>Continue.dev + 本地模型</p>
+
+            <p>Continue是一个开源的VS Code/JetBrains扩展，连接到本地模型进行代码补全和聊天。将它与CodeLlama或Qwen 2.5 Coder等专注于编程的模型配对，你就能获得类似Copilot的自动补全，无需订阅。</p>
+
+            <p>体验不如Copilot那么精致——补全可能稍慢，模型偶尔会错过上下文。但对于许多开发者来说，这足够接近以节省$100/年。</p>
+
+            <div class="tip-box">
+                <p><strong>节省：</strong>每年$100。最适合不需要每次按键都有补全的开发者。</p>
+            </div>
+
+            <h3>4. 图像生成（替代Midjourney）</h3>
+
+            <p><strong>工具：</strong>通过ComfyUI、Automatic1111或Fooocus使用Stable Diffusion</p>
+
+            <p>本地图像生成已经显著成熟。Stable Diffusion XL和SD 3产生高质量图像，Fooocus等工具使工作流程几乎像输入提示一样简单。</p>
+
+            <p>问题是：你需要一块不错的GPU。8GB+ VRAM的NVIDIA显卡效果最好。Apple Silicon可以运行Stable Diffusion，但比专用GPU慢。没有好的GPU，这个更难在本地替代。</p>
+
+            <div class="tip-box">
+                <p><strong>节省：</strong>如果你有硬件，每年$120。如果你需要专门为此购买GPU，计算就不同了。</p>
+            </div>
+
+            <h3>5. 文档问答和RAG</h3>
+
+            <p><strong>工具：</strong>PrivateGPT、AnythingLLM或Khoj</p>
+
+            <p>想在本地与你的文档对话？这些工具将本地嵌入模型与本地LLM结合，创建私有RAG（检索增强生成）系统。上传PDF、笔记或文档并提问——完全离线。</p>
+
+            <p>这替代了ChatGPT（文件上传）、Notion AI和类似工具的付费功能。</p>
+
+            <h2>硬件现实检查</h2>
+
+            <p>本地AI不是免费的——它用订阅成本换取硬件要求。这是你实际需要的：</p>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>使用场景</th>
+                            <th>最低配置</th>
+                            <th>推荐配置</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>转录（Whisper）</td>
+                            <td>8GB RAM，任何现代CPU</td>
+                            <td>16GB RAM，Apple Silicon或独立GPU</td>
+                        </tr>
+                        <tr>
+                            <td>聊天/写作（7-8B模型）</td>
+                            <td>8GB RAM</td>
+                            <td>16GB RAM，Apple Silicon</td>
+                        </tr>
+                        <tr>
+                            <td>聊天/写作（更大模型）</td>
+                            <td>16GB RAM</td>
+                            <td>32GB+ RAM或12GB+ VRAM的GPU</td>
+                        </tr>
+                        <tr>
+                            <td>代码补全</td>
+                            <td>16GB RAM</td>
+                            <td>32GB RAM，快速SSD</td>
+                        </tr>
+                        <tr>
+                            <td>图像生成</td>
+                            <td>6GB VRAM的GPU</td>
+                            <td>12GB+ VRAM的GPU</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Apple Silicon甜蜜点：</strong>配备16GB统一内存的M1/M2/M3 Mac能很好地处理转录、聊天和代码补全。统一内存架构意味着RAM与GPU共享，使这些机器在本地AI方面出人意料地强大。</p>
+
+            <p><strong>Windows/Linux：</strong>专用NVIDIA GPU（RTX 3060或更好）能解锁更快的推理和图像生成。没有GPU，你只能使用CPU推理，可以工作但更慢。</p>
+
+            <p>如果你已经有合适的硬件，除了软件之外，本地AI基本上是免费的。如果你需要升级，将此纳入回本计算。</p>
+
+            <h2>云端仍然胜出的情况</h2>
+
+            <p>本地模型并非在所有方面都更好。以下情况保留云订阅：</p>
+
+            <ul>
+                <li><strong>前沿能力：</strong>GPT-4和Claude Opus在复杂推理、超长文档和细微任务上仍然超越本地模型。</li>
+                <li><strong>移动工作流程：</strong>本地模型需要你的电脑。如果你需要在手机上或跨设备使用AI，云服务更实用。</li>
+                <li><strong>团队功能：</strong>共享工作区、协作和管理员控制通常需要云基础设施。</li>
+                <li><strong>零设置：</strong>云服务开箱即用。本地工具需要一些配置，尽管已经变得更容易。</li>
+            </ul>
+
+            <p>实用方法：日常任务使用本地模型（80%的使用量），为偶尔的复杂工作保留免费或最小的云层级。</p>
+
+            <h2>入门：最小本地AI堆栈</h2>
+
+            <p>这是一个实用的起点，可以替代约$400/年的订阅：</p>
+
+            <h3>转录：</h3>
+            <p><strong>mono</strong>（一次性$50）——录制任何应用，本地转录，包括说话人识别和搜索。替代Otter.ai。</p>
+
+            <h3>聊天和写作：</h3>
+            <p><strong>Ollama</strong>（免费）+ <strong>Llama 3 8B</strong>——下载Ollama，运行<code>ollama pull llama3</code>，开始聊天。添加Open WebUI等界面获得类似ChatGPT的体验。</p>
+
+            <h3>编程：</h3>
+            <p><strong>Continue.dev</strong>（免费）+ <strong>Qwen 2.5 Coder</strong>——安装VS Code扩展，指向你的本地Ollama实例。</p>
+
+            <div class="savings-callout">
+                <div class="savings-amount">$350+</div>
+                <div class="savings-label">使用此堆栈的潜在年度节省</div>
+            </div>
+
+            <h2>隐私红利</h2>
+
+            <p>除了节省成本，本地AI默认保护你的数据隐私：</p>
+
+            <ul>
+                <li>你的会议录音保留在你的设备上</li>
+                <li>你的文档不会被上传用于训练</li>
+                <li>你的代码不会经过第三方服务器</li>
+                <li>你可以离线工作而不中断</li>
+            </ul>
+
+            <p>对于敏感工作——法律、医疗、金融或纯粹个人——这比订阅节省更重要。</p>
+
+            <h2>值得吗？</h2>
+
+            <p>如果你有现代硬件（2020年或更新的Mac，或有不错GPU的PC），本地AI在几个月内就有经济意义。这些工具已经从早期采用者阶段成熟到真正的日常使用领域。</p>
+
+            <p>如果你需要显著的硬件升级，计算就不那么清晰了。新GPU要300-$500——这是某些订阅的1-2年费用。到那时，你购买本地AI是出于纯成本节省之外的原因（隐私、离线访问、所有权）。</p>
+
+            <p>对于大多数已有合适硬件的人来说，答案很简单：试试免费工具（Ollama、Continue.dev），看看它们是否适合你的工作流程。如果合适，取消订阅自然就会跟上。</p>
+
+            <div class="cta"><span class="wm">mono</span><p><b>一次 $50，永久归你。</b>在 Windows 和 Mac 上隐形录制每一次通话。第一场会议免费试用。</p><a class="btn primary" href="/zh/#download">下载</a></div></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/zh/blog/">博客</a><a href="/privacy">隐私</a><a href="/refund">退款</a><a href="/terms">条款</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="主题" title="主题"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>自动</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>浅色</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>深色</span></button></li></ul></details><details class="langpick"><summary aria-label="语言"><svg class="ic"><use href="#i-globe"/></svg><span>简体中文</span></summary><ul><li><a href="/blog/save-on-ai-subscriptions-local-models" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/save-on-ai-subscriptions-local-models" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/save-on-ai-subscriptions-local-models" data-lang="es" hreflang="es">Español</a></li><li><a href="/fr/blog/save-on-ai-subscriptions-local-models" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/save-on-ai-subscriptions-local-models" data-lang="ru" hreflang="ru">Русский</a></li><li><a href="/zh/blog/save-on-ai-subscriptions-local-models" data-lang="zh" hreflang="zh" aria-current="true">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookie" hidden><p>我们使用 Cookie 来了解网站的使用情况。</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">好的</button><button type="button" class="cno" data-consent="no">不使用 Cookie</button></div></div><script src="/assets/site.10b9e9ad.js" defer></script></body></html>

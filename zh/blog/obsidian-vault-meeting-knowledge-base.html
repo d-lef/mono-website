@@ -1,0 +1,286 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>如何把你的Obsidian仓库变成会议知识库 — mono</title><meta name="description" content="每次会议都成为一条原生Obsidian笔记——YAML frontmatter、AI摘要、任务复选框、完整转录。与Bases、Dataview和Tasks开箱即用。"><link rel="canonical" href="https://mono-ai.uk/zh/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/obsidian-vault-meeting-knowledge-base"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/obsidian-vault-meeting-knowledge-base"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="如何把你的Obsidian仓库变成会议知识库"><meta property="og:description" content="每次会议都成为一条原生Obsidian笔记——YAML frontmatter、AI摘要、任务复选框、完整转录。与Bases、Dataview和Tasks开箱即用。"><meta property="article:published_time" content="2026-04-10T00:00:00Z"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "如何把你的Obsidian仓库变成会议知识库",
+ "description": "每次会议都成为一条原生Obsidian笔记——YAML frontmatter、AI摘要、任务复选框、完整转录。与Bases、Dataview和Tasks开箱即用。",
+ "datePublished": "2026-04-10",
+ "dateModified": "2026-04-10",
+ "author": {
+  "@type": "Person",
+  "name": "Daniil Lefanov",
+  "url": "https://mono-ai.uk/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "mono",
+  "url": "https://mono-ai.uk/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://mono-ai.uk/logo-black.png"
+  }
+ },
+ "url": "https://mono-ai.uk/zh/blog/obsidian-vault-meeting-knowledge-base",
+ "inLanguage": "zh"
+}</script><link rel="preload" href="/assets/fonts/04ce1a617b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/749b501ebd.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/85d49d5968.woff2" as="font" type="font/woff2" crossorigin><style>/* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* latin-ext */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/b29c6c9254.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/85d49d5968.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} </style><script>(function(){var u=navigator.userAgent||"",t=navigator.maxTouchPoints||0,m=/iPhone|iPad|iPod|Android|Mobi|IEMobile|Opera Mini|webOS|BlackBerry|Silk|KaiOS/i.test(u)||(t>1&&/Macintosh/.test(u))||(t>0&&matchMedia("(pointer:coarse) and (hover:none)").matches&&!/Windows NT|X11|CrOS/.test(u)&&Math.min(screen.width,screen.height)<900);if(m)document.documentElement.classList.add("touchonly")})()</script><script>(function(){try{var t=localStorage.getItem("mono-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><link rel="stylesheet" href="/assets/site.ffd74a47.css"><script>(function(){var L=["de", "en", "es", "fr", "ru", "zh"],cur="zh",P="/blog/obsidian-vault-meeting-knowledge-base",D="en",G={"RU": "ru", "BY": "ru", "KZ": "ru", "KG": "ru", "DE": "de", "AT": "de", "CH": "de", "FR": "fr", "BE": "fr", "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es", "CN": "zh", "TW": "zh", "HK": "zh"},K="mono-lang",s=null;function go(l){if(l!==cur&&L.indexOf(l)>=0)location.replace((l===D?"":"/"+l)+P+location.search+location.hash)}try{s=localStorage.getItem(K)}catch(e){}if(s){go(s);return}if(cur!==D)return;var n=navigator.languages||[navigator.language||D];for(var i=0;i<n.length;i++){var c=(n[i]||"").toLowerCase().split("-")[0];if(L.indexOf(c)>=0){go(c);return}}fetch("/cdn-cgi/trace").then(function(r){return r.text()}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);if(m&&G[m[1]])go(G[m[1]])}).catch(function(){})})()</script><script>(function(){var LS=null,SS=null;try{LS=localStorage;SS=sessionStorage}catch(e){}if(location.search.indexOf("optout")>-1){try{LS.setItem("_ma_optout","1")}catch(e){}return}if(LS&&LS.getItem("_ma_optout"))return;var h=location.hostname,env=/^(www\.)?mono-ai\.uk$/.test(h)?"production":/preview/.test(h)?"preview":"local";var test=!!(LS&&LS.getItem("_ma_test")),send=env==="production"||test,phOn=env!=="local"||test;var p=new URLSearchParams(location.search),r=document.referrer||"",EU="AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");var q=[];window.ma=function(){q.push(arguments)};window.maVid="";window.maUtm={};window.maMode="";!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);function banner(){function show(){var c=document.getElementById("consent");if(!c)return;c.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});c.addEventListener("click",function(e){var x=e.target.closest("[data-consent]");if(!x)return;var v=x.dataset.consent;try{LS.setItem("mono-consent",v)}catch(er){}if(v==="yes"&&window.maUpgrade)window.maUpgrade();try{var P=window.maPH||window.posthog;if(P&&P.capture)P.capture("consent_choice",{choice:v})}catch(er){}c.classList.remove("in");setTimeout(function(){c.hidden=true},250)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()}function boot(cc,svid,ssid){var eu=!cc||EU.indexOf(cc)>=0,ch=null;try{ch=LS&&LS.getItem("mono-consent")}catch(e){}var full=!!(LS&&SS&&(!eu||ch==="yes"));if(eu&&!ch&&LS)banner();window.maMode=full?"full":"cookieless";function keepLanding(){try{if(SS.getItem("_ma_ref")===null)SS.setItem("_ma_ref",/^https?:\/\/(www\.)?[^/]*mono-ai\.uk/.test(r)?"":r);r=SS.getItem("_ma_ref")||"";for(var k in t)if(t[k])SS.setItem("_ma_"+k,t[k])}catch(e){}}var t={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=p.get(k)||"";if(full){if(x)SS.setItem("_ma_"+k,x);else x=SS.getItem("_ma_"+k)||""}t[k]=x});window.maUtm=t;var ids={cookieless:1};function fullIds(){var uv=p.get("_ma_vid");if(uv&&/^[a-z0-9]{8,16}$/i.test(uv))LS.setItem("_ma_vid",uv);var v=LS.getItem("_ma_vid");if(!v&&svid){v=svid;LS.setItem("_ma_vid",v)}if(!v){v=crypto.randomUUID().replace(/-/g,"").slice(0,12);LS.setItem("_ma_vid",v)}var s=SS.getItem("_ma_sid");if(!s&&ssid){s=ssid;SS.setItem("_ma_sid",s)}if(!s){s=crypto.randomUUID().replace(/-/g,"").slice(0,12);SS.setItem("_ma_sid",s)}ids={session_id:s,visitor_id:v};window.maVid=v}if(full){fullIds();keepLanding()}else window.maVid=svid||"";var u="https://t.mono-ai.uk/api/event";function ma(e,o){if(!send)return;var d=Object.assign({event_name:e,page_path:location.pathname,label:null,platform:null,value:null,utm_source:t.utm_source,utm_medium:t.utm_medium,utm_campaign:t.utm_campaign,utm_content:t.utm_content,utm_term:t.utm_term,referrer:r,screen_width:screen.width},ids,o||{});if(navigator.sendBeacon)navigator.sendBeacon(u,JSON.stringify(d));else fetch(u,{method:"POST",body:JSON.stringify(d),keepalive:true})}window.ma=ma;ma("pageview");q.forEach(function(a){ma.apply(null,a)});function cfg(f){var c={api_host:"https://eu.i.posthog.com",ui_host:"https://eu.posthog.com",defaults:"2025-05-24",autocapture:true,capture_pageleave:true,disable_surveys:true,advanced_disable_feature_flags:true};if(f){c.persistence="localStorage+cookie";c.session_recording={maskAllInputs:true}}else{c.cookieless_mode="always";c.disable_session_recording=true}return c}function props(){return{ma_vid:window.maVid,site_env:env,site_lang:document.documentElement.lang,geo_mode:window.maMode,geo:cc||""}}if(phOn){posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(full));posthog.register(props())}window.maUpgrade=function(){if(window.maMode==="full"||!LS||!SS)return;window.maMode="full";fullIds();keepLanding();if(phOn){try{posthog.opt_out_capturing();var f=posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(true),"f")||posthog.f;if(f){f.register(props());window.maPH=f}}catch(e){}}}}var ov=env!=="production"&&/^[A-Z]{2}$/i.test(p.get("geo")||"")?p.get("geo").toUpperCase():"";var done=false;function go(cc,v,s){if(done)return;done=true;boot(ov||cc,v,s)}setTimeout(function(){go("","")},1500);fetch("https://t.mono-ai.uk/api/vid",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){go((j.cc||"").toUpperCase(),j.vid||"",j.sid||"")}).catch(function(){go("","")})})()</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.8 16.6a1 1 0 0 0 1.2-.3l.4-.5A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.4 6.4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
+<div class="site"><header class="bnav"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/zh/blog/">博客</a><a class="btn primary sm" href="/zh/#download">下载</a></header><main><article class="post"><a class="back" href="/zh/blog/">← 博客</a><header><span class="article-category">[指南]</span>
+            <h1 class="article-title">如何把你的Obsidian仓库变成会议知识库</h1>
+            <p class="article-meta">2026年4月10日 · 约5分钟 · 作者 Daniil Lefanov</p></header><div class="pbody"><p>会议是唯一一种放不进Obsidian的知识来源。像Otter和Fireflies这样的云端录制工具把转录存放在登录之后、用它们自己的格式。导出是PDF或纯文本，你还得重新排版。</p>
+
+            <p>mono直接把录音写成你仓库里的markdown文件——YAML frontmatter、AI摘要、任务复选框、完整转录。无需导出，无需复制粘贴。</p>
+
+            <div class="tldr">
+                <p class="tldr-label">摘要</p>
+                <ul>
+                    <li><strong>缺口：</strong>会议是你仓库最大的盲点——决策与上下文在你的PKM系统里无处可寻</li>
+                    <li><strong>解决办法：</strong>一个把原生.md文件直接写进你仓库文件夹的录制工具</li>
+                    <li><strong>支持Bases和Dataview：</strong>带日期、时长、标签的YAML frontmatter——可用内置Bases或Dataview查询</li>
+                    <li><strong>支持Tasks：</strong>任务以标准<code>- [ ]</code>复选框形式，双向同步</li>
+                    <li><strong>语义搜索：</strong>按含义而非仅按关键词，向所有会议提问</li>
+                </ul>
+            </div>
+
+            <h2>一条会议笔记长什么样</h2>
+
+            <p>想象你结束了一次Zoom通话。几秒后，这个文件出现在你的仓库里：</p>
+
+            <div class="code-block"><span class="code-comment">---</span>
+<span class="code-key">date:</span> <span class="code-string">2026-04-10 10:00</span>
+<span class="code-key">duration:</span> <span class="code-string">23:15</span>
+<span class="code-key">tags:</span>
+  <span class="code-string">- meeting</span>
+  <span class="code-string">- project-alpha</span>
+<span class="code-key">language:</span> <span class="code-string">en</span>
+<span class="code-key">mono_id:</span> <span class="code-string">rec_a1b2c3d4</span>
+<span class="code-comment">---</span>
+
+![](_audio/2026-04-10%20Weekly%20Standup.mp3)
+
+<span class="code-heading">## Notes</span>
+
+<span class="code-heading">### Summary</span>
+
+The team reviewed progress on the API migration. Sarah confirmed
+the database schema changes are complete. Marcus raised a concern
+about backwards compatibility with v2 clients.
+
+<span class="code-heading">### Action Items</span>
+
+<span class="code-checkbox">- [ ]</span> Draft v2 deprecation timeline
+<span class="code-checkbox">- [ ]</span> Update API docs for v3 endpoints
+<span class="code-checkbox">- [x]</span> Schedule stakeholder review
+
+<span class="code-heading">## Transcript</span>
+
+<span class="code-speaker">**You**</span> (0:00:00)
+Let's start with the roadmap updates. The schema migration
+landed yesterday.
+
+<span class="code-speaker">**Other**</span> (0:00:43)
+Great. I have a concern about backwards compat though.
+
+<span class="code-speaker">**You**</span> (0:01:12)
+Good point. Let's set a deprecation timeline.</div>
+
+            <p>这是一条真正的Obsidian笔记。你可以给它打标签、链接到项目页面、在各小节之间加入自己的批注。音频文件以可播放的音频小组件嵌入——直接在笔记里点击播放，听到讨论的真实语气。</p>
+
+            <p>你仓库里的文件结构很干净：</p>
+
+            <div class="code-block"><span class="code-heading">My Vault/</span>
+<span class="code-heading">  Meetings/</span>              <span class="code-comment">&larr; point mono at this folder</span>
+    2026-04-10 Weekly Standup.md
+    2026-04-03 Client Call.md
+    2026-04-01 1-on-1 with Sarah.md
+<span class="code-heading">    _audio/</span>
+      2026-04-10 Weekly Standup.mp3
+      2026-04-03 Client Call.mp3
+      2026-04-01 1-on-1 with Sarah.mp3</div>
+
+            <p>扁平文件，自然按日期排序。音频收纳在<code>_audio/</code>里，让你的侧边栏保持整洁。没有数据库，没有专有格式。只有markdown和mp3。</p>
+
+            <h2>可用Bases和Dataview查询</h2>
+
+            <p>每条会议笔记都有标准YAML frontmatter：<code>date</code>、<code>duration</code>、<code>tags</code>、<code>language</code>和<code>mono_id</code>。标题由文件名派生。状态由存在哪些小节派生（有<code>## Transcript</code>=已转录，有<code>## Notes</code>=已总结）。这意味着有两种强大的查询方式。</p>
+
+            <h3>Obsidian Bases（内置）</h3>
+
+            <p>创建一个Base，指向你的Meetings文件夹。你会得到一个可排序、可筛选的表格，带有日期、时长和标签列。就地编辑属性——更改直接写入frontmatter。</p>
+
+            <h3>Dataview（面向高级用户）</h3>
+
+            <p>如果你偏好用代码查询，Dataview同样好用：</p>
+
+            <p><strong>本周所有标记为#project-alpha的会议：</strong></p>
+
+            <div class="code-block"><span class="code-comment">```dataview</span>
+TABLE duration, tags
+FROM "Meetings"
+WHERE contains(tags, "project-alpha")
+  AND date >= date(today) - dur(7 days)
+SORT date DESC
+<span class="code-comment">```</span></div>
+
+            <p><strong>时长超过30分钟且尚未总结的会议：</strong></p>
+
+            <div class="code-block"><span class="code-comment">```dataview</span>
+LIST
+FROM "Meetings"
+WHERE duration > "30:00"
+  AND !contains(file.content, "## Notes")
+SORT date DESC
+<span class="code-comment">```</span></div>
+
+            <p>两种方式都行，因为底层数据是相同的：标准YAML frontmatter。用Bases做快速可视化浏览，用Dataview在项目页面里嵌入复杂查询。或者两者并用。</p>
+
+            <h2>与Obsidian Tasks配合的行动项</h2>
+
+            <p>这是在实践中带来最大差别的部分。</p>
+
+            <p>会议行动项是<code>## Notes</code>小节内<code>### Action Items</code>下的标准markdown复选框。这正是Tasks插件已经原生查询的格式：</p>
+
+            <div class="code-block"><span class="code-checkbox">- [ ]</span> Draft v2 deprecation timeline
+<span class="code-checkbox">- [ ]</span> Update API docs for v3 endpoints
+<span class="code-checkbox">- [x]</span> Schedule stakeholder review</div>
+
+            <p>一条Tasks查询，查看本月每次会议的每个未完成行动项：</p>
+
+            <div class="code-block"><span class="code-comment">```tasks</span>
+path includes Meetings
+not done
+<span class="code-comment">```</span></div>
+
+            <p>在Obsidian里勾选一项。录制应用看到这个更改。在录制应用里勾选它。Obsidian看到这个更改。双向的——因为它是同一个文件。</p>
+
+            <p>不再有埋在你从不重读的AI摘要里的行动项。不再有"等等，那件事该谁来做？"。不再为了找出你上周二答应的事而翻遍三个不同的工具。</p>
+
+            <div class="tip-box">
+                <p><strong>为什么用复选框，而不是YAML数组：</strong>Obsidian Tasks查询<code>- [ ]</code>行。YAML frontmatter数组对它是不可见的。把行动项作为复选框保留在正文中，它们就能与Tasks开箱即用——无需配置，无需变通。</p>
+            </div>
+
+            <h2>内嵌音频播放</h2>
+
+            <p>每条会议笔记都用Obsidian标准的图片/文件嵌入语法嵌入它的音频文件：</p>
+
+            <div class="code-block">![](_audio/2026-04-10%20Weekly%20Standup.mp3)</div>
+
+            <p>Obsidian把它渲染成笔记里的可播放音频小组件。你在读转录，读到一处语气很重要的地方——一次分歧、一次犹豫、一个改变了对话走向的玩笑——你就在那里点击播放。</p>
+
+            <figure class="article-figure">
+                <img src="images/obsidian.png" alt="在 Obsidian 中以 Markdown 笔记打开的 mono 录音，显示 frontmatter 属性、音频播放器、摘要和要点" loading="lazy">
+                <figcaption>Obsidian中的一段mono录音——frontmatter、音频播放器、AI摘要，全在一条笔记里</figcaption>
+            </figure>
+
+            <p>音频文件放在<code>_audio/</code>子文件夹里。下划线前缀把它排到顶部、挪开不碍事。你的侧边栏显示干净的、按日期排序的笔记标题，而不是markdown和mp3文件的混杂。</p>
+
+            <h2>语义搜索</h2>
+
+            <p>mono把转录切成块并嵌入到本地向量数据库中。按含义搜索，而不仅是关键词：</p>
+
+            <ul>
+                <li><strong>"关于API时间表我们决定了什么？"</strong>——即使没人确切说过"API时间表"也能找到那段讨论</li>
+                <li><strong>"Sarah对迁移的顾虑是什么？"</strong>——把跨多次会议的每一处相关提及都浮现出来</li>
+                <li><strong>"帮我为项目评审做准备"</strong>——汇集过去一个月通话里的决策、未决事项和上下文</li>
+            </ul>
+
+            <p>这是对Obsidian搜索的补充，而非替代。Obsidian找到笔记；语义搜索找到笔记里的那些瞬间。</p>
+
+            <p>而且由于向量索引存放在你会议目录内一个隐藏的<code>.mono/</code>文件夹里，它对Obsidian不可见。删掉它，它会从你的markdown文件重新构建。你的笔记始终是真相之源——搜索索引只是一个缓存。</p>
+
+            <h2>数据所有权</h2>
+
+            <p>每次会议都是一个纯粹的<code>.md</code>和<code>.mp3</code>文件。没有数据库，没有专有格式，无需云端账户。</p>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>云端录制工具</th>
+                            <th>Markdown优先</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>你的数据存放在...</td>
+                            <td>它们的服务器上</td>
+                            <td>你的磁盘上</td>
+                        </tr>
+                        <tr>
+                            <td>导出格式</td>
+                            <td>PDF、纯文本，或没有</td>
+                            <td>已经是markdown</td>
+                        </tr>
+                        <tr>
+                            <td>Obsidian集成</td>
+                            <td>手动复制粘贴</td>
+                            <td>原生——文件出现在你的仓库里</td>
+                        </tr>
+                        <tr>
+                            <td>Bases / Dataview / Tasks</td>
+                            <td>不可能</td>
+                            <td>开箱即用</td>
+                        </tr>
+                        <tr>
+                            <td>如果你停止付费</td>
+                            <td>赶在锁定前手忙脚乱地导出</td>
+                            <td>一切照旧——文件是你的</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>如果应用消失</td>
+                            <td>你的录音可能也没了</td>
+                            <td>你仍然拥有.md + .mp3文件</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>双向同步</h2>
+
+            <p>mono监视你的会议文件夹。Obsidian里的编辑会自动同步回来：</p>
+
+            <ul>
+                <li><strong>添加标签</strong>到frontmatter → 录制应用的库会反映出来</li>
+                <li><strong>勾选一个行动项</strong> → 录制应用看到它已完成</li>
+                <li><strong>重命名文件</strong> → 录制工具会把音频文件重命名以保持一致</li>
+                <li><strong>编辑转录</strong> → 录制工具会为语义搜索重新索引它</li>
+            </ul>
+
+            <p>你自己的批注会被保留。在各小节之间添加笔记、指向项目页面的链接、块引用——mono不会覆盖它们。</p>
+
+            <h2>设置</h2>
+
+            <ol>
+                <li>在你的仓库里为会议创建一个文件夹</li>
+                <li>设置 → 录音文件夹 → 选择该文件夹</li>
+                <li>录制一次会议——转录完成时文件就会出现</li>
+            </ol>
+
+            <h2>工作流示例</h2>
+
+            <ul>
+                <li><strong>每日笔记：</strong>一条Dataview查询自动显示今天的会议（按<code>date</code>筛选）</li>
+                <li><strong>项目页面：</strong>给会议打上项目标签，Dataview按时间顺序列出它们</li>
+                <li><strong>每周回顾：</strong>一条Tasks查询汇总所有通话的行动项</li>
+            </ul>
+
+            <div class="cta-card">
+                <p class="cta-title">你的会议属于你的仓库</p>
+                <p class="cta-sub">mono可录制任何会议应用，在本地转录，并把原生markdown文件直接写入你的Obsidian仓库。一次录音免费，无需账户。</p>
+                <div class="cta-buttons">
+                    <a href="https://buy.polar.sh/polar_cl_nkpagGRrKv1j0VVif4wPQqWJH3frKM6qSjoOB2FsWXO"
+                       class="cta-btn-primary" target="_blank" rel="noopener sponsored">购买mono — $50</a>
+                    <a href="/zh/#download" class="cta-btn-secondary">免费下载</a>
+                </div>
+            </div></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/zh/blog/">博客</a><a href="/privacy">隐私</a><a href="/refund">退款</a><a href="/terms">条款</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="主题" title="主题"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>自动</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>浅色</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>深色</span></button></li></ul></details><details class="langpick"><summary aria-label="语言"><svg class="ic"><use href="#i-globe"/></svg><span>简体中文</span></summary><ul><li><a href="/blog/obsidian-vault-meeting-knowledge-base" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/obsidian-vault-meeting-knowledge-base" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/obsidian-vault-meeting-knowledge-base" data-lang="es" hreflang="es">Español</a></li><li><a href="/fr/blog/obsidian-vault-meeting-knowledge-base" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/obsidian-vault-meeting-knowledge-base" data-lang="ru" hreflang="ru">Русский</a></li><li><a href="/zh/blog/obsidian-vault-meeting-knowledge-base" data-lang="zh" hreflang="zh" aria-current="true">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookie" hidden><p>我们使用 Cookie 来了解网站的使用情况。</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">好的</button><button type="button" class="cno" data-consent="no">不使用 Cookie</button></div></div><script src="/assets/site.10b9e9ad.js" defer></script></body></html>

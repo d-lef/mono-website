@@ -1,0 +1,357 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cómo usar la capa gratuita de Gemini sin que te bloqueen — mono</title><meta name="description" content="La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites."><link rel="canonical" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Cómo usar la capa gratuita de Gemini sin que te bloqueen"><meta property="og:description" content="La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites."><meta property="article:published_time" content="2026-06-06T00:00:00Z"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Cómo usar la capa gratuita de Gemini sin que te bloqueen",
+ "description": "La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites.",
+ "datePublished": "2026-06-06",
+ "dateModified": "2026-06-06",
+ "author": {
+  "@type": "Person",
+  "name": "Daniil Lefanov",
+  "url": "https://mono-ai.uk/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "mono",
+  "url": "https://mono-ai.uk/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://mono-ai.uk/logo-black.png"
+  }
+ },
+ "url": "https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits",
+ "inLanguage": "es"
+}</script><link rel="preload" href="/assets/fonts/04ce1a617b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/749b501ebd.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/85d49d5968.woff2" as="font" type="font/woff2" crossorigin><style>/* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/57c9311bb8.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* latin-ext */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/f8181936a8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/04ce1a617b.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* cyrillic */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/1202a97036.woff2) format('woff2');unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;} /* symbols2 */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/3f14fa81d2.woff2) format('woff2');unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;} /* latin-ext */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/341e823880.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'Geist Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/749b501ebd.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} /* latin-ext */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/b29c6c9254.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} /* latin */ @font-face{ font-family: 'MuseoModerno';font-style: normal;font-weight: 300;font-display: swap;src: url(/assets/fonts/85d49d5968.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} </style><script>(function(){var u=navigator.userAgent||"",t=navigator.maxTouchPoints||0,m=/iPhone|iPad|iPod|Android|Mobi|IEMobile|Opera Mini|webOS|BlackBerry|Silk|KaiOS/i.test(u)||(t>1&&/Macintosh/.test(u))||(t>0&&matchMedia("(pointer:coarse) and (hover:none)").matches&&!/Windows NT|X11|CrOS/.test(u)&&Math.min(screen.width,screen.height)<900);if(m)document.documentElement.classList.add("touchonly")})()</script><script>(function(){try{var t=localStorage.getItem("mono-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><link rel="stylesheet" href="/assets/site.ffd74a47.css"><script>(function(){var L=["de", "en", "es", "fr", "ru", "zh"],cur="es",P="/blog/gemini-free-tier-rate-limits",D="en",G={"RU": "ru", "BY": "ru", "KZ": "ru", "KG": "ru", "DE": "de", "AT": "de", "CH": "de", "FR": "fr", "BE": "fr", "ES": "es", "MX": "es", "AR": "es", "CO": "es", "CL": "es", "PE": "es", "CN": "zh", "TW": "zh", "HK": "zh"},K="mono-lang",s=null;function go(l){if(l!==cur&&L.indexOf(l)>=0)location.replace((l===D?"":"/"+l)+P+location.search+location.hash)}try{s=localStorage.getItem(K)}catch(e){}if(s){go(s);return}if(cur!==D)return;var n=navigator.languages||[navigator.language||D];for(var i=0;i<n.length;i++){var c=(n[i]||"").toLowerCase().split("-")[0];if(L.indexOf(c)>=0){go(c);return}}fetch("/cdn-cgi/trace").then(function(r){return r.text()}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);if(m&&G[m[1]])go(G[m[1]])}).catch(function(){})})()</script><script>(function(){var LS=null,SS=null;try{LS=localStorage;SS=sessionStorage}catch(e){}if(location.search.indexOf("optout")>-1){try{LS.setItem("_ma_optout","1")}catch(e){}return}if(LS&&LS.getItem("_ma_optout"))return;var h=location.hostname,env=/^(www\.)?mono-ai\.uk$/.test(h)?"production":/preview/.test(h)?"preview":"local";var test=!!(LS&&LS.getItem("_ma_test")),send=env==="production"||test,phOn=env!=="local"||test;var p=new URLSearchParams(location.search),r=document.referrer||"",EU="AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");var q=[];window.ma=function(){q.push(arguments)};window.maVid="";window.maUtm={};window.maMode="";!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);function banner(){function show(){var c=document.getElementById("consent");if(!c)return;c.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add("in")})});c.addEventListener("click",function(e){var x=e.target.closest("[data-consent]");if(!x)return;var v=x.dataset.consent;try{LS.setItem("mono-consent",v)}catch(er){}if(v==="yes"&&window.maUpgrade)window.maUpgrade();try{var P=window.maPH||window.posthog;if(P&&P.capture)P.capture("consent_choice",{choice:v})}catch(er){}c.classList.remove("in");setTimeout(function(){c.hidden=true},250)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()}function boot(cc,svid,ssid){var eu=!cc||EU.indexOf(cc)>=0,ch=null;try{ch=LS&&LS.getItem("mono-consent")}catch(e){}var full=!!(LS&&SS&&(!eu||ch==="yes"));if(eu&&!ch&&LS)banner();window.maMode=full?"full":"cookieless";function keepLanding(){try{if(SS.getItem("_ma_ref")===null)SS.setItem("_ma_ref",/^https?:\/\/(www\.)?[^/]*mono-ai\.uk/.test(r)?"":r);r=SS.getItem("_ma_ref")||"";for(var k in t)if(t[k])SS.setItem("_ma_"+k,t[k])}catch(e){}}var t={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=p.get(k)||"";if(full){if(x)SS.setItem("_ma_"+k,x);else x=SS.getItem("_ma_"+k)||""}t[k]=x});window.maUtm=t;var ids={cookieless:1};function fullIds(){var uv=p.get("_ma_vid");if(uv&&/^[a-z0-9]{8,16}$/i.test(uv))LS.setItem("_ma_vid",uv);var v=LS.getItem("_ma_vid");if(!v&&svid){v=svid;LS.setItem("_ma_vid",v)}if(!v){v=crypto.randomUUID().replace(/-/g,"").slice(0,12);LS.setItem("_ma_vid",v)}var s=SS.getItem("_ma_sid");if(!s&&ssid){s=ssid;SS.setItem("_ma_sid",s)}if(!s){s=crypto.randomUUID().replace(/-/g,"").slice(0,12);SS.setItem("_ma_sid",s)}ids={session_id:s,visitor_id:v};window.maVid=v}if(full){fullIds();keepLanding()}else window.maVid=svid||"";var u="https://t.mono-ai.uk/api/event";function ma(e,o){if(!send)return;var d=Object.assign({event_name:e,page_path:location.pathname,label:null,platform:null,value:null,utm_source:t.utm_source,utm_medium:t.utm_medium,utm_campaign:t.utm_campaign,utm_content:t.utm_content,utm_term:t.utm_term,referrer:r,screen_width:screen.width},ids,o||{});if(navigator.sendBeacon)navigator.sendBeacon(u,JSON.stringify(d));else fetch(u,{method:"POST",body:JSON.stringify(d),keepalive:true})}window.ma=ma;ma("pageview");q.forEach(function(a){ma.apply(null,a)});function cfg(f){var c={api_host:"https://eu.i.posthog.com",ui_host:"https://eu.posthog.com",defaults:"2025-05-24",autocapture:true,capture_pageleave:true,disable_surveys:true,advanced_disable_feature_flags:true};if(f){c.persistence="localStorage+cookie";c.session_recording={maskAllInputs:true}}else{c.cookieless_mode="always";c.disable_session_recording=true}return c}function props(){return{ma_vid:window.maVid,site_env:env,site_lang:document.documentElement.lang,geo_mode:window.maMode,geo:cc||""}}if(phOn){posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(full));posthog.register(props())}window.maUpgrade=function(){if(window.maMode==="full"||!LS||!SS)return;window.maMode="full";fullIds();keepLanding();if(phOn){try{posthog.opt_out_capturing();var f=posthog.init("phc_mg8jDcLMLinscY2Gh7VCakCMapQ8emzBHn9DSY4qGXu9",cfg(true),"f")||posthog.f;if(f){f.register(props());window.maPH=f}}catch(e){}}}}var ov=env!=="production"&&/^[A-Z]{2}$/i.test(p.get("geo")||"")?p.get("geo").toUpperCase():"";var done=false;function go(cc,v,s){if(done)return;done=true;boot(ov||cc,v,s)}setTimeout(function(){go("","")},1500);fetch("https://t.mono-ai.uk/api/vid",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){go((j.cc||"").toUpperCase(),j.vid||"",j.sid||"")}).catch(function(){go("","")})})()</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.8 16.6a1 1 0 0 0 1.2-.3l.4-.5A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.4 6.4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></symbol>
+  <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
+<div class="site"><header class="bnav"><a class="brandrow" href="/es/" aria-label="Inicio de mono"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/es/blog/">Blog</a><a class="btn primary sm" href="/es/#download">Descargar</a></header><main><article class="post"><a class="back" href="/es/blog/">← blog</a><header><span class="article-category">[Guía]</span>
+            <h1 class="article-title">Cómo usar la capa gratuita de Gemini sin que te bloqueen</h1>
+            <p class="article-meta">6 jun 2026 · 7 min de lectura · Por Daniil Lefanov</p></header><div class="pbody"><p>La API de Gemini de Google tiene una capa gratuita lo bastante buena para trabajo real — transcripción, resúmenes, chat, incluso procesamiento de audio. Pero hay una trampa: si superas los límites de frecuencia con demasiada frecuencia, Google no solo te ralentiza. Revoca por completo tu clave de API, y tienes que crear una nueva.</p>
+
+            <p>Esta guía te muestra cómo obtener una clave de API gratuita de Gemini, cuáles son realmente los límites y cómo escribir código que se mantenga dentro de ellos. Usaremos un patrón que desarrollamos para <a href="/es/">mono</a> que ha funcionado durante meses sin una sola revocación de clave.</p>
+
+            <div class="tldr">
+                <p class="tldr-label">La versión corta</p>
+                <ul>
+                    <li>1. Capa gratuita: <strong>5 solicitudes/minuto</strong> y <strong>20 solicitudes/día</strong></li>
+                    <li>2. No esperes a los errores 429 — cuenta las solicitudes tú mismo</li>
+                    <li>3. Guarda tu conteo diario en un archivo para que sobreviva a los reinicios</li>
+                    <li>4. Añade una espera de 30 minutos si alguna vez recibes un 429</li>
+                    <li>5. Ten listo un proveedor de respaldo para cuando alcances el límite</li>
+                </ul>
+            <p>Estas cifras son un ejemplo: los límites dependen del modelo y Google los cambia a menudo. El 23 de diciembre de 2026, AI Studio mostraba 5 solicitudes por minuto y 20 al día para un modelo gratuito. Consulta tus propios límites en AI Studio, en la página de uso y límites de la clave, y ponlos en el código de abajo.</p>
+            </div>
+
+            <h2>Paso 1 — Consigue una clave de API gratuita</h2>
+
+            <p>Ve a <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> e inicia sesión con tu cuenta de Google. Haz clic en <strong>Crear clave de API</strong>, elige un proyecto (o crea uno) y copia la clave.</p>
+
+            <figure class="article-figure">
+                <img src="images/api-gemini-console.png" alt="Google AI Studio con el diálogo «Create API key»" loading="lazy">
+                <figcaption>Creando una clave de API en Google AI Studio. Ponle un nombre que reconozcas y haz clic en Crear.</figcaption>
+            </figure>
+
+            <p>Eso es todo — sin tarjeta de crédito, sin configuración de facturación. La clave funciona de inmediato con los límites de la capa gratuita.</p>
+
+            <div class="tip-box">
+                <p><strong>Mantén tu clave segura.</strong> Cualquiera con tu clave puede usar tu cuota (y hacer que la revoquen). Guárdala en una variable de entorno o un gestor de secretos, no en tu código.</p>
+            </div>
+
+            <h2>Paso 2 — Entiende los límites</h2>
+
+            <p>La capa gratuita tiene dos límites que importan:</p>
+
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Límite</th>
+                            <th>Valor</th>
+                            <th>Se reinicia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>RPM</strong> (solicitudes por minuto)</td>
+                            <td>5</td>
+                            <td>Ventana móvil de 60 segundos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RPD</strong> (solicitudes por día)</td>
+                            <td>20</td>
+                            <td>Medianoche hora del Pacífico</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>También hay un límite de tokens (alrededor de 250 000 tokens por minuto), pero en la práctica alcanzarás RPM o RPD primero, a menos que envíes documentos enormes.</p>
+
+            <div class="warning-box">
+                <p><strong>El verdadero riesgo no es el 429.</strong> Cuando superas el límite, Google devuelve un error 429 "Too Many Requests". Eso está bien — puedes reintentar más tarde. El problema es que si tu código sigue recibiendo 429, la detección de abuso de Google se activa y revoca tu clave. Entonces tienes que crear una nueva y tu código antiguo deja de funcionar.</p>
+            </div>
+
+            <h2>Paso 3 — Controla tu uso de forma proactiva</h2>
+
+            <p>La idea clave es: <strong>no esperes a los errores 429</strong>. En su lugar, cuenta tus solicitudes tú mismo y detente antes de alcanzar el límite. Así Google nunca te ve como abusivo.</p>
+
+            <p>Aquí está el patrón en Python:</p>
+
+            <div class="code-block">
+<pre># Rate limiting state
+RPM_LIMIT = 4   # Stay under 5
+RPD_LIMIT = 19 # Stay under 20
+
+request_timestamps = []  # Timestamps of requests in the last 60s
+daily_requests = 0
+last_reset_date = None
+
+def is_available():
+    """Check if we can make a request without hitting limits."""
+    global daily_requests, last_reset_date
+
+    # Reset daily counter at midnight Pacific
+    today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    if last_reset_date != today:
+        daily_requests = 0
+        last_reset_date = today
+        request_timestamps.clear()
+
+    # Check daily limit
+    if daily_requests >= RPD_LIMIT:
+        return False
+
+    # Check per-minute limit (sliding window)
+    cutoff = time.time() - 60
+    while request_timestamps and request_timestamps[0] < cutoff:
+        request_timestamps.pop(0)
+
+    if len(request_timestamps) >= RPM_LIMIT:
+        return False
+
+    return True
+
+def track_request():
+    """Record that we made a request."""
+    global daily_requests
+    daily_requests += 1
+    request_timestamps.append(time.time())</pre>
+            </div>
+
+            <p>Antes de cada llamada a la API, comprueba <code>is_available()</code>. Si devuelve False, no hagas la solicitud — espera o recurre a otro proveedor.</p>
+
+            <h3>¿Por qué usar 4 y 19 en lugar de 5 y 20?</h3>
+
+            <p>Margen de seguridad. El tiempo de red no es perfecto, y el conteo de Google puede diferir ligeramente del tuyo. Quedarte un poco por debajo del límite significa que nunca te pasas por accidente.</p>
+
+            <h2>Paso 4 — Conserva el contador entre reinicios</h2>
+
+            <p>Si tu app se reinicia, tu contador en memoria vuelve a cero — pero el de Google no. Si has usado 15 solicitudes hoy y tu app se reinicia, cree que le quedan 19 cuando en realidad le quedan 5. Eso es un atajo rápido hacia un 429.</p>
+
+            <p>La solución: guarda tu conteo diario en un archivo.</p>
+
+            <div class="code-block">
+<pre>import json
+from pathlib import Path
+
+STATE_FILE = Path("gemini_rate.json")
+
+def save_state():
+    STATE_FILE.write_text(json.dumps({
+        "date": last_reset_date.isoformat(),
+        "requests": daily_requests,
+    }))
+
+def load_state():
+    global daily_requests, last_reset_date
+    try:
+        data = json.loads(STATE_FILE.read_text())
+        saved_date = date.fromisoformat(data["date"])
+        today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+        if saved_date == today:
+            daily_requests = data["requests"]
+            last_reset_date = today
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        pass  # Start fresh</pre>
+            </div>
+
+            <p>Llama a <code>load_state()</code> cuando tu app arranca, y a <code>save_state()</code> después de cada solicitud. Ahora los reinicios no pierden tu conteo.</p>
+
+            <h2>Paso 5 — Maneja los 429 con elegancia</h2>
+
+            <p>Incluso con un conteo proactivo, aún podrías recibir un 429. Quizás el reloj de Google difiere del tuyo, o hay un error en tu código. Cuando eso ocurra, no reintentes de inmediato — eso empeora las cosas.</p>
+
+            <div class="code-block">
+<pre>unavailable_until = None
+
+def mark_rate_limited():
+    """Back off for 30 minutes after a 429."""
+    global unavailable_until
+    unavailable_until = datetime.now() + timedelta(minutes=30)
+    print(f"Got 429 — backing off until {unavailable_until}")
+
+def is_available():
+    # ... existing checks ...
+
+    # Check if we're in a backoff period
+    if unavailable_until and datetime.now() < unavailable_until:
+        return False
+
+    # ... rest of function ...</pre>
+            </div>
+
+            <p>¿Por qué 30 minutos? La limitación de Google tras un 429 es inconsistente — a veces las solicitudes pasan, a veces no. Una espera más larga evita martillear la API mientras ya está molesta contigo.</p>
+
+            <h2>Paso 6 — Añade un proveedor de respaldo</h2>
+
+            <p>La capa gratuita es estupenda, pero 20 solicitudes por día no es infinito. Para una app en producción, necesitas un respaldo para cuando se agote la cuota.</p>
+
+            <p>Opciones:</p>
+
+            <ul>
+                <li><strong>OpenAI</strong> — sin capa gratuita, pero GPT-4.1 Mini es barato (fracciones de centavo por solicitud)</li>
+                <li><strong>Anthropic Claude</strong> — tampoco tiene capa gratuita, Claude Haiku tiene un precio similar</li>
+                <li><strong>Modelos locales</strong> — gratis e ilimitados, pero necesitan hardware decente</li>
+            </ul>
+
+            <p>El patrón es simple:</p>
+
+            <div class="code-block">
+<pre>def make_llm_request(prompt):
+    if gemini.is_available():
+        try:
+            response = gemini.generate(prompt)
+            gemini.track_request()
+            return response
+        except RateLimitError:
+            gemini.mark_rate_limited()
+
+    # Fall back to paid provider
+    return openai.generate(prompt)</pre>
+            </div>
+
+            <p>Así usas la capa gratuita cuando está disponible y cambias automáticamente cuando no lo está.</p>
+
+            <h2>Ejemplo completo</h2>
+
+            <p>Aquí está todo junto en un solo módulo:</p>
+
+            <div class="code-block">
+<pre>import json
+import time
+from datetime import datetime, date, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import httpx
+
+GEMINI_API_KEY = "your-key-here"  # Use env var in production
+API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+STATE_FILE = Path("gemini_rate.json")
+PACIFIC = ZoneInfo("America/Los_Angeles")
+
+RPM_LIMIT = 4
+RPD_LIMIT = 19
+
+_timestamps = []
+_daily = 0
+_last_date = None
+_backoff_until = None
+
+def _load():
+    global _daily, _last_date
+    try:
+        data = json.loads(STATE_FILE.read_text())
+        if date.fromisoformat(data["date"]) == datetime.now(PACIFIC).date():
+            _daily = data["requests"]
+            _last_date = datetime.now(PACIFIC).date()
+    except:
+        pass
+
+def _save():
+    STATE_FILE.write_text(json.dumps({
+        "date": (_last_date or datetime.now(PACIFIC).date()).isoformat(),
+        "requests": _daily
+    }))
+
+def is_available():
+    global _daily, _last_date, _timestamps
+
+    # Load state on first call
+    if _last_date is None:
+        _load()
+
+    # Reset at midnight Pacific
+    today = datetime.now(PACIFIC).date()
+    if _last_date != today:
+        _daily = 0
+        _last_date = today
+        _timestamps.clear()
+        _save()
+
+    # Check backoff
+    if _backoff_until and datetime.now(PACIFIC) < _backoff_until:
+        return False
+
+    # Check daily limit
+    if _daily >= RPD_LIMIT:
+        return False
+
+    # Check per-minute limit
+    cutoff = time.time() - 60
+    _timestamps = [t for t in _timestamps if t >= cutoff]
+    if len(_timestamps) >= RPM_LIMIT:
+        return False
+
+    return True
+
+def generate(prompt):
+    global _daily, _backoff_until
+
+    response = httpx.post(
+        API_URL,
+        json={"contents": [{"parts": [{"text": prompt}]}]},
+        headers={"x-goog-api-key": GEMINI_API_KEY},
+        timeout=60
+    )
+
+    if response.status_code == 429:
+        _backoff_until = datetime.now(PACIFIC) + timedelta(minutes=30)
+        raise Exception("Rate limited")
+
+    response.raise_for_status()
+
+    # Track successful request
+    _daily += 1
+    _timestamps.append(time.time())
+    _save()
+
+    data = response.json()
+    return data["candidates"][0]["content"]["parts"][0]["text"]</pre>
+            </div>
+
+            <h2>Preguntas frecuentes</h2>
+
+            <h3>¿Y si necesito más de 20 solicitudes por día?</h3>
+            <p>Tienes tres opciones: crear varias claves de API (arriesgado — Google podría notarlo), pasar a una capa de pago (desde $0.075 por millón de tokens de entrada) o usar un proveedor de respaldo para el exceso.</p>
+
+            <h3>¿Funciona la capa gratuita para transcripción de audio?</h3>
+            <p>Sí. Gemini 2.5 Flash puede transcribir audio directamente — envía el audio como base64 y pídele que lo transcriba. Se aplican los mismos límites de frecuencia.</p>
+
+            <h3>¿Por qué hora del Pacífico para el reinicio diario?</h3>
+            <p>Es cuando Google reinicia el contador. Si estás en otra zona horaria y reinicias a tu medianoche local, tu conteo no coincidirá con el de Google.</p>
+
+            <h3>¿Puedo usar esto para una app en producción?</h3>
+            <p>Con un respaldo, sí. Sin él, alcanzarás el límite diario durante un uso intenso. La capa gratuita es mejor para proyectos personales o como ahorro de costes junto a un proveedor de pago.</p>
+
+            <div class="cta"><span class="wm">mono</span><p><b>$50 una vez, tuyo para siempre.</b> Graba cualquier llamada sin que se vea, en Windows y Mac. Pruébalo gratis en tu primera reunión.</p><a class="btn primary" href="/es/#download">Descargar</a></div></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/es/" aria-label="Inicio de mono"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/es/blog/">Blog</a><a href="/privacy">Privacidad</a><a href="/refund">Reembolsos</a><a href="/terms">Términos</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="Tema" title="Tema"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>Automático</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>Claro</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>Oscuro</span></button></li></ul></details><details class="langpick"><summary aria-label="Idioma"><svg class="ic"><use href="#i-globe"/></svg><span>Español</span></summary><ul><li><a href="/blog/gemini-free-tier-rate-limits" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/gemini-free-tier-rate-limits" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/gemini-free-tier-rate-limits" data-lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="/fr/blog/gemini-free-tier-rate-limits" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/gemini-free-tier-rate-limits" data-lang="ru" hreflang="ru">Русский</a></li><li><a href="/zh/blog/gemini-free-tier-rate-limits" data-lang="zh" hreflang="zh">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>Usamos cookies para ver cómo se usa el sitio.</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">OK</button><button type="button" class="cno" data-consent="no">Sin cookies</button></div></div><script src="/assets/site.10b9e9ad.js" defer></script></body></html>
