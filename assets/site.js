@@ -194,18 +194,20 @@
 
     if(fv.classList.contains('v-any-app')){
       var apps=[].slice.call(fv.querySelectorAll('.ap')),card=fv.querySelector('.card b'),tpl=card.textContent.replace(apps[0].textContent,'{app}'),k=0;
-      apps[0].classList.add('on');
-      setInterval(function(){if(!open())return;k=(k+1)%apps.length;apps.forEach(function(a,i){a.classList.toggle('on',i===k)});
-        var last=k===apps.length-1;fv.classList.toggle('skipping',last);if(!last)card.textContent=tpl.replace('{app}',apps[k].textContent)},1600);
+      function pickApp(j){k=j;apps.forEach(function(a,i){a.classList.toggle('on',i===k);a.setAttribute('aria-pressed',i===k?'true':'false')});
+        var last=k===apps.length-1;fv.classList.toggle('skipping',last);if(!last)card.textContent=tpl.replace('{app}',apps[k].textContent)}
+      apps.forEach(function(a,i){a.addEventListener('click',function(){held=true;pickApp(i)})});
+      pickApp(0);
+      setInterval(function(){if(!open()||held)return;pickApp((k+1)%apps.length)},1600);
       return;
     }
     if(fv.classList.contains('v-audio-switch')){
       var bars=fv.querySelector('.bars'),dev=fv.querySelector('.js-dev'),clk=fv.querySelector('.js-c'),cur=0,n=0,sec=18*60+40,t=0,MAX=60;
-      function mark(i){var m=document.createElement('span');m.className='mk'+(n>MAX*0.7?' r':'');m.style.left=(n/MAX*100)+'%';m.innerHTML='<span></span>';m.firstChild.textContent=btns[i].textContent;bars.appendChild(m)}
+      var lastMk=null,lastN=-99;function mark(i){if(lastMk&&lastMk.parentNode&&n-lastN<8)lastMk.remove();lastN=n;var m=document.createElement('span');lastMk=m;m.className='mk'+(n>MAX*0.7?' r':'');m.style.left=(n/MAX*100)+'%';m.innerHTML='<span></span>';m.firstChild.textContent=btns[i].textContent;bars.appendChild(m)}
       fv.onpick=function(i){if(i===cur)return;cur=i;dev.textContent=btns[i].textContent;mark(i)};
       setInterval(function(){
         if(!open())return;
-        if(n>=MAX){bars.innerHTML='';n=0}
+        if(n>=MAX){bars.innerHTML='';n=0;lastMk=null;lastN=-99}
         var b=document.createElement('i');b.className='d'+cur;b.style.setProperty('--h',(22+Math.abs(Math.sin(n*1.7)*0.6+Math.sin(n*0.43)*0.4)*70)+'%');bars.appendChild(b);n++;
         if(++t%4===0){sec++;clk.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
         if(!held&&n%20===0){var nx=(cur+1)%btns.length;set(nx);fv.onpick(nx)}
