@@ -435,9 +435,9 @@ img,svg{display:block;max-width:100%}
 .stuform{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 24px 22px}
 .stu h3{font-size:22px;font-weight:600;letter-spacing:-.02em;padding-right:32px}
 .studesc{font-size:14px;line-height:1.5;color:var(--text-2);margin:0 0 8px}
-.stuform input{height:50px;border:0;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:var(--float);box-shadow:inset 0 0 0 1px var(--float-border)}
+.stuform input{height:50px;border:0;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);transition:background .15s var(--ease)}
 .stuform input::placeholder{color:var(--text-3)}
-.stuform input:focus{outline:2px solid var(--text);outline-offset:1px}
+.stuform input:focus{outline:none;background:color-mix(in srgb,var(--text) 10%,transparent)}
 .stuform .btn{height:50px;justify-content:center;width:100%}
 .stustatus{font-size:14px;color:var(--text-2);min-height:20px;text-align:center}
 .stuclose{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--text-3);font-size:24px;line-height:1;cursor:pointer}
@@ -458,9 +458,10 @@ img,svg{display:block;max-width:100%}
 .dlbuy .stulink{margin-top:6px;font-size:13px}
 .sendlink[hidden]{display:none}
 .sendlink{display:flex;flex-direction:column;gap:10px}
-.sendlink input{height:52px;border:0;border-radius:14px;padding:0 18px;font:inherit;font-size:16px;color:var(--text);background:var(--float);box-shadow:inset 0 0 0 1px var(--float-border)}
+.sendlink input{height:52px;border:0;border-radius:14px;padding:0 18px;font:inherit;font-size:16px;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);transition:background .15s var(--ease)}
 .sendlink input::placeholder{color:var(--text-3)}
-.sendlink input:focus{outline:2px solid var(--text);outline-offset:1px}
+.sendlink input:focus{outline:none;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.stuform .btn:disabled,.sendlink .btn:disabled{opacity:.35;cursor:default;pointer-events:none}
 .sendlink .btn{height:52px;justify-content:center;width:100%}
 
 /* ───────── FAQ (B) ───────── */

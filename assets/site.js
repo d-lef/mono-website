@@ -254,10 +254,15 @@
   if(os==='mac')document.querySelectorAll('[data-dlmain]').forEach(function(m){m.textContent=m.dataset.mac;m.href=m.dataset.macHref});
   if(os==='mac'){document.querySelectorAll('.dlrow').forEach(function(r){var b=r.children;if(b.length<2)return;b[0].classList.replace('primary','quiet');b[1].classList.replace('quiet','primary');r.insertBefore(b[1],b[0])})}
 
+  /* ═════ forms: the send button stays off until every field is filled in (no browser bubbles) ═════ */
+  function gate(f){var b=f.querySelector('button[type=submit],button:not([type])');function u(){if(!f._busy)b.disabled=!f.checkValidity()}
+    f.addEventListener('input',u);f.addEventListener('change',u);u();return u}
+  document.querySelectorAll('[data-sendlink],[data-stuform]').forEach(function(f){f._gate=gate(f)});
+
   /* ═════ phones: email me the link (never blocks: any failure still shows the sent state) ═════ */
   document.querySelectorAll('[data-sendlink]').forEach(function(f){
     f.addEventListener('submit',function(e){
-      e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+      e.preventDefault();if(!f.checkValidity())return;
       var q=new URLSearchParams(location.search),d={email:f.email.value.trim(),name:f.elements['name'].value.trim(),source:'phone_link',page:location.pathname};
       q.forEach(function(v,k){if(/^utm_/.test(k))d[k]=v});
       var btn=f.querySelector('button'),done=false;btn.disabled=true;
@@ -272,21 +277,21 @@
   var stu=document.getElementById('student');
   if(stu&&stu.showModal){
     var sf=stu.querySelector('[data-stuform]'),ss=sf.querySelector('.stustatus'),sb=sf.querySelector('button[type=submit]');
-    document.querySelectorAll('[data-student]').forEach(function(b){b.addEventListener('click',function(){ss.textContent='';sb.disabled=false;stu.showModal()})});
+    document.querySelectorAll('[data-student]').forEach(function(b){b.addEventListener('click',function(){ss.textContent='';sf._busy=false;sf._gate();stu.showModal()})});
     stu.querySelector('[data-stuclose]').addEventListener('click',function(){stu.close()});
     stu.addEventListener('click',function(e){if(e.target===stu)stu.close()});
     sf.addEventListener('submit',function(e){
-      e.preventDefault();if(!sf.checkValidity()){sf.reportValidity();return}
+      e.preventDefault();if(!sf.checkValidity())return;
       var d={name:sf.elements['name'].value.trim(),school:sf.school.value.trim(),email:sf.email.value.trim(),session_id:''};
       d.session_id=window.maVid||'';
-      sb.disabled=true;ss.textContent=sf.dataset.sending;track('student_discount_submit');
+      sf._busy=true;sb.disabled=true;ss.textContent=sf.dataset.sending;track('student_discount_submit');
       fetch('https://t.mono-ai.uk/api/send-student-discount',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
         .then(function(r){return r.json()})
         .then(function(data){
-          if(data&&data.ok){track('student_discount_sent',null,'student_email_captured',{label:'student'});ss.textContent=sf.dataset.sent;sf.reset();setTimeout(function(){stu.close()},3000)}
-          else{ss.textContent=sf.dataset.error;sb.disabled=false}
+          if(data&&data.ok){track('student_discount_sent',null,'student_email_captured',{label:'student'});ss.textContent=sf.dataset.sent;sf.reset();sf._busy=false;sf._gate();setTimeout(function(){stu.close()},3000)}
+          else{ss.textContent=sf.dataset.error;sf._busy=false;sf._gate()}
         })
-        .catch(function(){ss.textContent=sf.dataset.error;sb.disabled=false});
+        .catch(function(){ss.textContent=sf.dataset.error;sf._busy=false;sf._gate()});
     });
   }
 
