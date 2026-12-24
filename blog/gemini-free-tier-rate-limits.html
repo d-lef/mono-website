@@ -65,13 +65,12 @@
 
             <div class="tldr">
                 <p class="tldr-label">The short version</p>
-                <ul>
-                    <li>1. Free tier: <strong>5 requests/minute</strong> and <strong>20 requests/day</strong></li>
-                    <li>2. Don't wait for 429 errors — count requests yourself</li>
-                    <li>3. Save your daily count to a file so it survives restarts</li>
-                    <li>4. Add a 30-minute backoff if you ever do get a 429</li>
-                    <li>5. Have a fallback provider ready for when you hit the limit</li>
-                </ul>
+                <ol>
+                    <li>Free tier: <strong>5 requests/minute</strong> and <strong>20 requests/day</strong></li>
+                    <li>Don't wait for 429 errors — count requests yourself</li>
+                    <li>Save your daily count to a file so it survives restarts</li>
+                    <li>Add a 30-minute backoff if you ever do get a 429</li>
+                    <li>Have a fallback provider ready for when you hit the limit</li></ol>
             <p>These numbers are an example: limits differ by model and Google changes them often. On 23 December 2026, AI Studio showed 5 requests a minute and 20 a day for one free model. See your own limits in AI Studio, on the key's Usage and limits page, and put them into the code below.</p>
             </div>
 

@@ -4,7 +4,7 @@
  "headline": "如何在桌面端录制 Discord、WhatsApp、Viber 或 Telegram 通话",
  "description": "这些应用都没有录音按钮。真正有效的方法：OBS、Craig Bot和本地AI。",
  "datePublished": "2026-02-21",
- "dateModified": "2026-02-21",
+ "dateModified": "2026-12-24",
  "author": {
   "@type": "Person",
   "name": "Daniil Lefanov",
@@ -68,7 +68,7 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/zh/blog/">博客</a><a class="btn primary sm" href="/zh/#download">下载</a></header><main><article class="post"><a class="back" href="/zh/blog/">← 博客</a><header><span class="article-category">[指南]</span>
             <h1 class="article-title">如何在桌面端录制 Discord、WhatsApp、Viber 或 Telegram 通话</h1>
-            <p class="article-meta">2026年2月21日 · 阅读时间8分钟 · 作者：Daniil Lefanov</p>
+            <p class="article-meta">2026年2月21日 · 更新于 2026年12月24日 · 阅读时间8分钟 · 作者：Daniil Lefanov</p>
             <p class="article-disclosure">声明：mono 是我们的产品。我们在本指南中包含了它，并尽量做到公正，但您应该知道我们对此有利益关系。</p></header><div class="pbody"><p>Discord、WhatsApp、Viber 和 Telegram 有一个共同点：它们都没有语音通话的录制按钮。无论您是想保存重要的商务讨论、录制播客采访，还是只想保留与朋友和家人音频通话的个人记录，这些应用都不会让事情变得简单。如果您需要在桌面端录制这些通话，您需要第三方工具。</p>
 
             <p>好消息是：有三种方法确实可靠有效。一种使用屏幕录制方式，另一种是 Discord 专用机器人，第三种直接从您的系统捕获内部音频。每种方法在语音聊天、视频通话录制和易用性方面都有不同的权衡——下面我们将详细介绍如何录制 Telegram 通话、Discord 通话，以及如何捕获 WhatsApp 和 Viber 的对话。</p>
@@ -114,11 +114,11 @@
 
             <h3>开始使用</h3>
 
-            <ol class="steps-list"><li>下载 mono 并运行安装程序</li><li>打开 mono——它默认启动在录制视图</li></ol>
+            <ol class="steps-list"><li>下载 mono 并运行安装程序</li><li>打开 mono 并让它保持运行</li></ol>
 
             <h3>开始录制</h3>
 
-            <ol class="steps-list"><li>点击左侧边栏中的<strong>录制</strong>按钮 (◉)</li><li>在 Discord、WhatsApp、Viber 或 Telegram 中开始通话——无论您使用哪个</li><li>出现一个圆形波形，显示来自麦克风和通话的音频电平。mono 正在捕获所有内容</li><li>您可以在通话期间随时暂停和恢复录制</li><li>通话结束时，点击<strong>停止</strong></li></ol>
+            <ol class="steps-list"><li>在 Discord、WhatsApp、Viber 或 Telegram 中开始通话。mono 会自动发现并显示一张小卡片：点击<strong>录音</strong>，或让它自动开始</li><li>通话时，一个小浮标会显示时长和音量。mono 会同时录下您的麦克风和通话声音</li><li>您可以随时暂停和继续</li><li>通话结束时，点击<strong>停止</strong></li></ol>
 
             <figure class="article-figure">
                 <img src="/blog/images/mono-call-voice-zh.png" alt="通话时，mono 只是角落里的一个小控件。它从不加入通话，你也可以把它隐藏。" width="1702" height="1016" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
@@ -131,16 +131,16 @@
 
             <p>停止后，mono 在本地转录录音——不会将音频发送到任何地方。转录视图显示：</p>
 
-            <ul class="result-list"><li><strong>可点击的时间戳</strong>——点击一行即可跳转到录音中的任何位置</li><li><strong>“你”和“其他人”</strong>——您的麦克风和通话音频会分别标注</li><li><strong>AI 摘要</strong>——右侧面板显示要点和待办事项</li><li><strong>可编辑的片段</strong>——点击任何一行来修正转录</li></ul>
+            <ul class="result-list"><li><strong>可点击的时间戳</strong>——点击一行即可跳转到录音中的任何位置</li><li><strong>“你”和“其他人”</strong>——您的麦克风和通话音频会分别标注</li><li><strong>AI 摘要</strong>——在转录旁边，列出要点和待办事项</li><li><strong>可编辑的片段</strong>——点击任何一行来修正转录</li></ul>
 
             <figure class="article-figure">
                 <img src="/blog/images/mono-meeting-zh.png" alt="通话结束后：左侧是摘要，右侧是完整转录。点击时间即可回听那一刻。" width="2240" height="1320" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
                 <figcaption>通话结束后：左侧是摘要，右侧是完整转录。点击时间即可回听那一刻。</figcaption>
             </figure>
 
-            <h3>库和搜索</h3>
+            <h3>以后如何找到某次通话</h3>
 
-            <p>您所有的录音都在库视图中。您可以对所有录音进行语义搜索——搜索"预算"来找到任何通话中提到价格的时刻，即使没有准确说出"预算"这个词。</p>
+            <p>您所有的录音都在<strong>对话</strong>里。您可以对所有录音进行语义搜索——搜索"预算"来找到任何通话中提到价格的时刻，即使没有准确说出"预算"这个词。</p>
 
             <h3>四款应用使用方式相同</h3>
 

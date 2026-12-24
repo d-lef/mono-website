@@ -4,7 +4,7 @@
  "headline": "Comment enregistrer des appels Discord, WhatsApp, Viber ou Telegram sur ordinateur",
  "description": "Aucune de ces apps n'a de bouton Enregistrer. Voici ce qui fonctionne : OBS, Craig Bot et IA locale.",
  "datePublished": "2026-02-21",
- "dateModified": "2026-02-21",
+ "dateModified": "2026-12-24",
  "author": {
   "@type": "Person",
   "name": "Daniil Lefanov",
@@ -68,7 +68,7 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/fr/" aria-label="Accueil mono"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/fr/blog/">Blog</a><a class="btn primary sm" href="/fr/#download">Télécharger</a></header><main><article class="post"><a class="back" href="/fr/blog/">← blog</a><header><span class="article-category">[Guide]</span>
             <h1 class="article-title">Comment enregistrer des appels Discord, WhatsApp, Viber ou Telegram sur ordinateur</h1>
-            <p class="article-meta">21 fév 2026 · 8 min de lecture · Par Daniil Lefanov</p>
+            <p class="article-meta">21 fév 2026 · Mis à jour le 24 décembre 2026 · 8 min de lecture · Par Daniil Lefanov</p>
             <p class="article-disclosure">Avertissement : mono est notre produit. Nous l'avons inclus dans ce guide et avons essayé d'être équitables, mais sachez que nous avons un intérêt dans ce produit.</p></header><div class="pbody"><p>Discord, WhatsApp, Viber et Telegram ont un point commun : aucun n'a de bouton Enregistrer pour les appels vocaux. Que vous souhaitiez sauvegarder une discussion professionnelle importante, capturer une interview pour un podcast, ou simplement garder un historique personnel d'appels audio avec vos amis et votre famille, ces applications ne facilitent pas la tâche. Si vous devez enregistrer ces appels sur ordinateur, vous avez besoin d'un outil tiers.</p>
 
             <p>La bonne nouvelle : trois méthodes fonctionnent de manière fiable. L'une utilise une approche d'enregistrement d'écran, une autre est un bot spécifique à Discord, et la troisième capture l'audio interne directement depuis votre système. Chacune a des compromis différents pour les discussions vocales, l'enregistrement d'appels vidéo et la facilité d'utilisation — nous détaillons ci-dessous exactement comment enregistrer des appels Telegram, Discord, et capturer des conversations WhatsApp et Viber.</p>
@@ -114,11 +114,11 @@
 
             <h3>Pour commencer</h3>
 
-            <ol class="steps-list"><li>Téléchargez mono et lancez l'installateur</li><li>Ouvrez mono — il démarre en vue d'enregistrement par défaut</li></ol>
+            <ol class="steps-list"><li>Téléchargez mono et lancez l'installateur</li><li>Ouvrez mono et laissez-le tourner</li></ol>
 
             <h3>Démarrer un enregistrement</h3>
 
-            <ol class="steps-list"><li>Cliquez sur le bouton <strong>Enregistrer</strong> (◉) dans la barre latérale gauche</li><li>Démarrez votre appel dans Discord, WhatsApp, Viber ou Telegram — peu importe lequel</li><li>Une forme d'onde circulaire apparaît montrant les niveaux audio de votre microphone et de l'appel. mono capture tout</li><li>Vous pouvez mettre en pause et reprendre l'enregistrement à tout moment pendant l'appel</li><li>Quand l'appel se termine, cliquez sur <strong>Arrêter</strong></li></ol>
+            <ol class="steps-list"><li>Démarrez votre appel dans Discord, WhatsApp, Viber ou Telegram. mono le détecte et affiche une petite carte : cliquez sur <strong>Enregistrer</strong>, ou laissez l'enregistrement démarrer seul</li><li>Pendant que vous parlez, un petit indicateur affiche la durée et le niveau sonore. mono enregistre votre micro et l'appel</li><li>Vous pouvez mettre en pause et reprendre à tout moment</li><li>À la fin de l'appel, cliquez sur <strong>Arrêter</strong></li></ol>
 
             <figure class="article-figure">
                 <img src="/blog/images/mono-call-voice-fr.png" alt="Pendant que vous parlez, mono n'est qu'une petite pastille dans le coin. Il ne rejoint jamais l'appel, et vous pouvez la masquer." width="1702" height="1016" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
@@ -131,16 +131,16 @@
 
             <p>Après l'arrêt, mono transcrit l'enregistrement localement — aucun audio n'est envoyé nulle part. La vue de transcription affiche :</p>
 
-            <ul class="result-list"><li><strong>Horodatages cliquables</strong> — sautez à n'importe quel point de l'enregistrement en cliquant sur une ligne</li><li><strong>« Vous » et « Les autres »</strong> — votre micro et le son de l'appel sont marqués séparément</li><li><strong>Résumé IA</strong> — un panneau à droite avec les points clés et les actions à mener</li><li><strong>Segments modifiables</strong> — cliquez sur n'importe quelle ligne pour corriger la transcription</li></ul>
+            <ul class="result-list"><li><strong>Horodatages cliquables</strong> — sautez à n'importe quel point de l'enregistrement en cliquant sur une ligne</li><li><strong>« Vous » et « Les autres »</strong> — votre micro et le son de l'appel sont marqués séparément</li><li><strong>Résumé IA</strong> — à côté de la transcription, avec les points clés et les tâches</li><li><strong>Segments modifiables</strong> — cliquez sur n'importe quelle ligne pour corriger la transcription</li></ul>
 
             <figure class="article-figure">
                 <img src="/blog/images/mono-meeting-fr.png" alt="Après l'appel : le résumé à gauche, la transcription complète à droite. Cliquez sur un horodatage pour réécouter ce moment." width="2240" height="1320" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
                 <figcaption>Après l'appel : le résumé à gauche, la transcription complète à droite. Cliquez sur un horodatage pour réécouter ce moment.</figcaption>
             </figure>
 
-            <h3>Bibliothèque et recherche</h3>
+            <h3>Retrouver un appel plus tard</h3>
 
-            <p>Tous vos enregistrements sont dans la vue Bibliothèque. Vous pouvez faire des recherches sémantiques dans tous — cherchez "budget" pour trouver le moment dans n'importe quel appel où le prix a été évoqué, même si le mot "budget" n'a pas été prononcé exactement.</p>
+            <p>Tous vos enregistrements sont dans <strong>Conversations</strong>. Vous pouvez faire des recherches sémantiques dans tous — cherchez "budget" pour trouver le moment dans n'importe quel appel où le prix a été évoqué, même si le mot "budget" n'a pas été prononcé exactement.</p>
 
             <h3>Fonctionne de la même façon pour les quatre apps</h3>
 
