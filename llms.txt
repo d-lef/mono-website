@@ -1,20 +1,45 @@
-# Mono
+# mono
 
-> Mono is a desktop app for Windows and macOS that records audio from any application (Zoom, Teams, Meet, Discord, WhatsApp) without joining calls as a bot. It transcribes recordings, summarizes them, answers questions about them, and lets you search by meaning — all using on-device AI. One-time $50 payment, no subscription.
+> mono is a desktop app for Windows and macOS that records calls and meetings from any app without a bot joining, then writes the transcript and summary on your own computer. $50 once, no subscription. The first recording is free.
 
-## Key Facts
-- Price: $50 one-time payment (no subscription)
-- Platforms: Windows 10/11, macOS (Apple Silicon + Intel)
-- Local AI: transcription, semantic search, AI chat, and summaries — all on-device
-- No cloud uploads required (optional cloud AI providers available with your own API key)
-- Works with: Zoom, Google Meet, Microsoft Teams, Discord, WhatsApp, Telegram, any audio source
-- Alternative to: Otter.ai, Fireflies.ai, Fathom, Krisp, Tactiq
+Last updated: 24 December 2026
+
+## Key facts
+- Price: $50 one-time payment, all updates included, full refund within 14 days
+- Free version: records one meeting in full, with transcript, summary and Ask
+- Platforms: Windows 10 and 11, macOS (Apple Silicon and Intel). No phone app
+- Works with any app that makes sound on the computer: Zoom, Microsoft Teams, Google Meet, Slack, Discord, WhatsApp, Telegram, Viber, calls in the browser, and in-person talks through the microphone
+- No bot joins the call and nothing appears in it. Recording laws differ by country; asking for consent where needed is up to the user
+- Transcription, summaries and questions run on the computer. On a lighter computer the user can choose free or paid online AI with their own key; then the text goes to that AI provider
+- Files: each meeting is a Markdown note plus the audio, in a folder on the user's disk
+- Speakers: the transcript marks "You" and "Others". It does not name each person
+
+## When mono is not the right choice
+- You need every speaker named, a phone app, a shared team workspace or CRM updates
+
+## Comparisons (prices checked December 2026)
+- AI notetakers with no subscription, with 3-year costs: https://mono-ai.uk/blog/ai-notetaker-no-subscription
+- Bot-free AI note takers: https://mono-ai.uk/blog/bot-free-ai-note-takers-2026
+- Otter.ai alternatives: https://mono-ai.uk/blog/otter-ai-alternatives-2026
+- Fireflies.ai alternatives: https://mono-ai.uk/blog/fireflies-ai-alternatives-2026
+- Granola alternatives: https://mono-ai.uk/blog/granola-alternatives-2026
+- AI notetakers for lawyers: https://mono-ai.uk/blog/best-ai-notetaker-for-lawyers
+
+## Guides
+- Record Zoom: https://mono-ai.uk/blog/how-to-record-zoom-calls
+- Record Microsoft Teams: https://mono-ai.uk/blog/how-to-record-microsoft-teams
+- Record Google Meet: https://mono-ai.uk/blog/how-to-record-google-meet
+- Record a Slack huddle: https://mono-ai.uk/blog/how-to-record-slack-huddle
+- Record Discord: https://mono-ai.uk/blog/how-to-record-discord-calls
+- Record WhatsApp: https://mono-ai.uk/blog/how-to-record-whatsapp-calls
+- Record Telegram: https://mono-ai.uk/blog/how-to-record-telegram-calls
+- Record Viber: https://mono-ai.uk/blog/how-to-record-viber-calls
+- Is it legal to record a meeting: https://mono-ai.uk/blog/is-it-legal-to-record-a-meeting
+- Connect free AI to mono: https://mono-ai.uk/blog/api-setup
 
 ## Links
-- Homepage: https://mono-ai.uk/
-- Full LLM Info Page: https://mono-ai.uk/llm-info
-- Blog: https://mono-ai.uk/blog/
-- Privacy Policy: https://mono-ai.uk/privacy.html
-- Download (Windows): https://github.com/d-lef/mono-releases/releases/latest/download/mono-windows.exe
-- Download (Mac Silicon): https://github.com/d-lef/mono-releases/releases/latest/download/mono-mac-silicon.dmg
-- Download (Mac Intel): https://github.com/d-lef/mono-releases/releases/latest/download/mono-mac-intel.dmg
+- Website: https://mono-ai.uk/
+- Privacy: https://mono-ai.uk/privacy
+- Download for Windows: https://github.com/d-lef/mono-releases/releases/latest/download/mono-windows.exe
+- Download for Mac (Apple Silicon): https://github.com/d-lef/mono-releases/releases/latest/download/mono-mac-silicon.dmg
+- Download for Mac (Intel): https://github.com/d-lef/mono-releases/releases/latest/download/mono-mac-intel.dmg
