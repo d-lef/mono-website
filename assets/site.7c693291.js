@@ -263,7 +263,11 @@
   document.querySelectorAll('[data-sendlink]').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();if(!f.checkValidity())return;
-      var q=new URLSearchParams(location.search),d={email:f.email.value.trim(),name:f.elements['name'].value.trim(),source:'phone_link',page:location.pathname};
+      var q=new URLSearchParams(location.search),d={email:f.email.value.trim(),name:f.elements['name'].value.trim(),source:'phone_link',page:location.pathname,
+        lang:document.documentElement.lang||'',visitor_id:window.maVid||'',screen_width:screen.width||0,referrer:'',session_id:''};
+      /* for the CRM: where they came from (the landing referrer the counter kept, else this page's) and the counter's session */
+      try{var SS=sessionStorage,rf=SS.getItem('_ma_ref');d.referrer=rf!==null?rf:(/^https?:\/\/(www\.)?[^/]*mono-ai\.uk/.test(document.referrer)?'':document.referrer);d.session_id=SS.getItem('_ma_sid')||''}catch(x){d.referrer=document.referrer||''}
+      var mu=window.maUtm||{};Object.keys(mu).forEach(function(k){if(mu[k])d[k]=mu[k]});
       q.forEach(function(v,k){if(/^utm_/.test(k))d[k]=v});
       var btn=f.querySelector('button'),done=false;btn.disabled=true;
       function ok(){if(done)return;done=true;f.hidden=true;var s=f.parentNode.querySelector('.sent');s.hidden=false}
