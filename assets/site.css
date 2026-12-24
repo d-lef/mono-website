@@ -555,6 +555,7 @@ img,svg{display:block;max-width:100%}
 .pbody .table-note{font-size:15px;color:var(--text-2)}
 .pbody figure{margin:28px 0}
 .pbody figure img{width:100%;height:auto;border-radius:12px;background:var(--bg-2)}
+.pbody img[src*="/mono-meeting-"]{box-shadow:0 0 0 1px var(--border-strong)}
 .pbody figcaption{font-size:14px;color:var(--text-3);margin-top:10px;text-align:center}
 .pbody .faq-item{margin-bottom:18px}
 .pbody .faq-item h3{margin:0 0 4px;font-size:17px}
@@ -573,6 +574,9 @@ img,svg{display:block;max-width:100%}
 .cta p{flex:1;min-width:200px;font-size:16px;color:var(--text-2);line-height:1.5;margin:0!important}
 .cta p b{color:var(--text);font-weight:600}
 .pbody .cta .btn{text-decoration:none}
+.cta .ctamob{flex:1 1 100%}
+.cta .ctamob form{margin-top:16px}
+.cta .ctamob .sendlink input{width:100%}
 .pbody .related-articles{margin-top:64px}
 .pbody .related-title{font-size:14px!important;font-weight:500!important;color:var(--text-3);margin:0 0 12px!important;letter-spacing:0!important}
 .pbody .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
