@@ -355,3 +355,7 @@
 // theme picker: auto (system) / light / dark, remembered; the head script applies it before first paint
 (function(){var r=document.documentElement;function mark(){var cur=r.getAttribute('data-theme')||'auto';document.querySelectorAll('[data-theme-set]').forEach(function(b){if(b.dataset.themeSet===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.themeSet;if(t==='auto'){r.removeAttribute('data-theme');try{localStorage.removeItem('mono-theme')}catch(e){}}else{r.setAttribute('data-theme',t);try{localStorage.setItem('mono-theme',t)}catch(e){}}mark();var d=b.closest('details');if(d)d.open=false;try{if(window.posthog&&posthog.capture)(window.maPH||posthog).capture('theme_switch',{to:t})}catch(e){}})});mark()})();
+
+// pulling past the end of the page shows the root colour: match the footer there, the page everywhere else
+(function(){var f=document.querySelector('.foot'),r=document.documentElement;if(!f||!window.IntersectionObserver)return;
+new IntersectionObserver(function(e){r.classList.toggle('at-end',e[e.length-1].isIntersecting)}).observe(f)})();
