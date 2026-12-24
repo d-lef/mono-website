@@ -36,6 +36,12 @@ Last updated: 24 December 2026
 - Record Viber: https://mono-ai.uk/blog/how-to-record-viber-calls
 - Is it legal to record a meeting: https://mono-ai.uk/blog/is-it-legal-to-record-a-meeting
 - Connect free AI to mono: https://mono-ai.uk/blog/api-setup
+- Free AI for meeting notes, what works: https://mono-ai.uk/blog/free-ai-meeting-notes
+- Use mono with Obsidian (note format, Dataview and Tasks examples): https://mono-ai.uk/blog/obsidian-vault-meeting-knowledge-base
+- Replace AI subscriptions with local models: https://mono-ai.uk/blog/save-on-ai-subscriptions-local-models
+
+## Languages
+- The site and every article exist in English, German, Spanish, French, Russian and Chinese (for example https://mono-ai.uk/de/)
 
 ## Links
 - Website: https://mono-ai.uk/
