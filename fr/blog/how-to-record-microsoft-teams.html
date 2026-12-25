@@ -44,7 +44,7 @@
                     <li><strong>Meilleur choix global :</strong> mono — sans bot, transcription IA locale, $50 une fois</li>
                     <li><strong>Meilleur choix gratuit :</strong> OBS Studio — sans bot, configuration requise, pas de transcription</li>
                     <li><strong>Intégré (visible) :</strong> Enregistrement natif de Teams — notifie tous les participants, nécessite une licence M365</li>
-                    <li><strong>Basé sur bot :</strong> Otter.ai, Fireflies, Fathom — bot visible rejoint la réunion</li>
+                    <li><strong>Outils cloud :</strong> Otter.ai, Fireflies, Fathom — bot par défaut, mode sans bot sur ordinateur si vous le choisissez</li>
                 </ul>
             </div>
 
@@ -55,7 +55,7 @@
                     <li><a href="#mono">Méthode 1 : mono (Recommandé)</a></li>
                     <li><a href="#obs">Méthode 2 : OBS Studio (Gratuit)</a></li>
                     <li><a href="#builtin">Méthode 3 : Enregistrement intégré Teams</a></li>
-                    <li><a href="#bots">Méthode 4 : Enregistreurs basés sur bot</a></li>
+                    <li><a href="#bots">Méthode 4 : Enregistreurs qui envoient un bot par défaut</a></li>
                     <li><a href="#copilot">Teams vs Copilot vs outils tiers</a></li>
                     <li><a href="#troubleshooting">Résolution des problèmes d'enregistrement</a></li>
                     <li><a href="#permissions">Permissions d'enregistrement Teams</a></li>
@@ -97,7 +97,7 @@
                         <tr>
                             <td>Otter.ai</td>
                             <td>$16.99/mo</td>
-                            <td>Oui (bot rejoint)</td>
+                            <td>Par défaut ; facultatif sur ordinateur</td>
                             <td>Oui (cloud)</td>
                         </tr>
                     </tbody>
@@ -191,21 +191,21 @@
 
             <p><strong>Inconvénients :</strong> Nécessite une licence M365 Business/Enterprise, notification visible pour tous les participants, les enregistrements expirent après 120 jours par défaut, stockage cloud (préoccupation de confidentialité pour certains), nécessite l'activation de la transcription par l'administrateur.</p>
 
-            <h2 id="bots">Méthode 4 : Enregistreurs basés sur bot (Otter.ai, Fireflies, Fathom)</h2>
+            <h2 id="bots">Méthode 4 : Enregistreurs qui envoient un bot par défaut (Otter.ai, Fireflies, Fathom)</h2>
 
-            <p>Des outils comme Otter.ai, Fireflies et Fathom fonctionnent en rejoignant votre réunion Teams en tant que participant bot. Le bot apparaît dans la liste des participants avec un nom comme « Notetaker d'Otter.ai » ou « Fireflies.ai Notetaker ». Votre audio est téléchargé vers leurs serveurs pour transcription.</p>
+            <p>Par défaut, des outils comme Otter.ai, Fireflies et Fathom rejoignent votre réunion Teams en tant que participant bot. Le bot apparaît dans la liste des participants avec un nom comme « Notetaker d'Otter.ai » ou « Fireflies.ai Notetaker ». Votre audio est téléchargé vers leurs serveurs pour transcription. Tous trois ont aussi un mode sans bot sur ordinateur, si vous le choisissez.</p>
 
-            <p>Ces outils offrent des fonctionnalités d'équipe, des intégrations CRM et des résumés générés par IA. Cependant, tout le monde dans la réunion voit le bot, ce qui peut être problématique lors d'appels clients ou de discussions sensibles. Certaines organisations bloquent entièrement ces bots.</p>
+            <p>Ces outils offrent des fonctionnalités d'équipe, des intégrations CRM et des résumés générés par IA. Cependant, dans le mode par défaut, tout le monde dans la réunion voit le bot, ce qui peut être problématique lors d'appels clients ou de discussions sensibles. Certaines organisations bloquent entièrement ces bots.</p>
 
             <p><strong>Avantages :</strong> Configuration facile, transcription de haute qualité, résumés IA et points d'action, fonctionnalités de collaboration d'équipe, intégrations avec Salesforce, HubSpot et d'autres outils.</p>
 
-            <p><strong>Inconvénients :</strong> Le bot est visible par tous les participants, audio téléchargé vers des serveurs cloud tiers, frais d'abonnement mensuels (10–$30/mois), peut être bloqué par les politiques informatiques, crée de la gêne dans les réunions clients.</p>
+            <p><strong>Inconvénients :</strong> Par défaut, le bot est visible par tous les participants, audio téléchargé vers des serveurs cloud tiers, frais d'abonnement mensuels (10–$30/mois), peut être bloqué par les politiques informatiques, crée de la gêne dans les réunions clients.</p>
 
             <h2 id="copilot">Teams vs Copilot vs outils tiers</h2>
 
             <p>Copilot de Microsoft dans Teams (partie du module Copilot pour Microsoft 365 à $30/mois) fournit des résumés de réunions IA, des éléments d'action et une transcription en temps réel. Cependant, Copilot ne remplace pas l'enregistrement de réunions — il le complète. Vous devez toujours avoir l'enregistrement Teams activé pour capturer la réunion complète.</p>
 
-            <p><strong>Différence clé :</strong> Copilot génère des résumés à partir de la transcription intégrée de Teams, tandis que les bots tiers (Otter.ai, Fireflies) rejoignent votre réunion en tant que participants. À partir de mai 2026, Microsoft restreint l'accès des bots tiers aux réunions Teams via leur API, poussant les organisations vers les outils natifs.</p>
+            <p><strong>Différence clé :</strong> Copilot génère des résumés à partir de la transcription intégrée de Teams, tandis que les outils tiers (Otter.ai, Fireflies) rejoignent par défaut votre réunion en tant que bots. À partir de mai 2026, Microsoft restreint l'accès des bots tiers aux réunions Teams via leur API, poussant les organisations vers les outils natifs.</p>
 
             <p><strong>Pourquoi c'est important :</strong> Si vous comptez sur des enregistreurs basés sur bot, vous pourriez perdre l'accès lorsque Microsoft appliquera ces restrictions. Les outils d'enregistrement locaux comme mono fonctionnent indépendamment de l'API de Microsoft — ils capturent l'audio de votre système directement, donc ils continueront à fonctionner quels que soient les changements de politique.</p>
 
@@ -340,7 +340,7 @@
 
             <p><strong>Vous avez une licence M365 et la transparence vous convient ?</strong> L'enregistrement intégré de Teams est le plus simple si vous êtes l'organisateur et que tout le monde s'attend à l'enregistrement.</p>
 
-            <p><strong>Équipe avec besoins d'intégration CRM ?</strong> Les outils basés sur bot comme Fathom ou Otter.ai offrent des fonctionnalités d'équipe et des intégrations, mais tout le monde voit le bot et votre audio va vers leurs serveurs.</p>
+            <p><strong>Équipe avec besoins d'intégration CRM ?</strong> Les outils comme Fathom ou Otter.ai offrent des fonctionnalités d'équipe et des intégrations, mais votre audio va vers leurs serveurs et, par défaut, tout le monde voit le bot.</p>
 
             <p><strong>Enregistrement en tant qu'invité ou participant externe ?</strong> mono ou OBS sont vos seules options — l'enregistrement intégré de Teams n'est pas disponible pour les utilisateurs externes.</p>
 

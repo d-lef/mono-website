@@ -44,7 +44,7 @@
                     <li><strong>最佳整体选择：</strong>mono——无机器人、本地AI转录、一次性$50</li>
                     <li><strong>最佳免费选择：</strong>OBS Studio——无机器人、需要设置、无转录</li>
                     <li><strong>内置（可见）：</strong>Teams 原生录制——通知所有参与者、需要 M365 许可证</li>
-                    <li><strong>基于机器人：</strong>Otter.ai、Fireflies、Fathom——可见机器人加入会议</li>
+                    <li><strong>云端工具：</strong>Otter.ai、Fireflies、Fathom——默认使用机器人，桌面端可选无机器人模式</li>
                 </ul>
             </div>
 
@@ -55,7 +55,7 @@
                     <li><a href="#mono">方法 1：mono（推荐）</a></li>
                     <li><a href="#obs">方法 2：OBS Studio（免费）</a></li>
                     <li><a href="#builtin">方法 3：Teams 内置录制</a></li>
-                    <li><a href="#bots">方法 4：基于机器人的录制器</a></li>
+                    <li><a href="#bots">方法 4：默认以机器人加入的录制器</a></li>
                     <li><a href="#copilot">Teams vs Copilot vs 第三方工具</a></li>
                     <li><a href="#troubleshooting">录制问题排查</a></li>
                     <li><a href="#permissions">Teams 录制权限</a></li>
@@ -97,7 +97,7 @@
                         <tr>
                             <td>Otter.ai</td>
                             <td>$16.99/mo</td>
-                            <td>是（机器人加入）</td>
+                            <td>默认有；桌面端可不用</td>
                             <td>是（云端）</td>
                         </tr>
                     </tbody>
@@ -191,21 +191,21 @@
 
             <p><strong>缺点：</strong>需要 M365 Business/Enterprise 许可证，对所有参与者显示可见通知，录音默认120天后过期，存储在云端（对某些人而言有隐私顾虑），需要管理员启用转录。</p>
 
-            <h2 id="bots">方法 4：基于机器人的录制器（Otter.ai、Fireflies、Fathom）</h2>
+            <h2 id="bots">方法 4：默认以机器人加入的录制器（Otter.ai、Fireflies、Fathom）</h2>
 
-            <p>Otter.ai、Fireflies 和 Fathom 等工具通过作为机器人参与者加入您的 Teams 会议来工作。机器人在参与者列表中显示，名称如"Otter.ai's Notetaker"或"Fireflies.ai Notetaker"。您的音频会上传到他们的服务器进行转录。</p>
+            <p>Otter.ai、Fireflies 和 Fathom 等工具默认以机器人参与者身份加入您的 Teams 会议。机器人在参与者列表中显示，名称如"Otter.ai's Notetaker"或"Fireflies.ai Notetaker"。您的音频会上传到他们的服务器进行转录。三款也都有无机器人的桌面模式，可自行选择。</p>
 
-            <p>这些工具提供团队功能、CRM 集成和 AI 生成的摘要。但是，会议中的每个人都能看到机器人，这在客户通话或敏感讨论中可能会造成问题。一些组织会完全屏蔽这些机器人。</p>
+            <p>这些工具提供团队功能、CRM 集成和 AI 生成的摘要。但是，在默认模式下，会议中的每个人都能看到机器人，这在客户通话或敏感讨论中可能会造成问题。一些组织会完全屏蔽这些机器人。</p>
 
             <p><strong>优点：</strong>设置简单，高质量转录，AI 摘要和待办事项，团队协作功能，与 Salesforce、HubSpot 等工具集成。</p>
 
-            <p><strong>缺点：</strong>机器人对所有参与者可见，音频上传到第三方云服务器，每月订阅费（10-$30/月），可能被 IT 策略屏蔽，在客户会议中造成尴尬。</p>
+            <p><strong>缺点：</strong>默认情况下机器人对所有参与者可见，音频上传到第三方云服务器，每月订阅费（10-$30/月），可能被 IT 策略屏蔽，在客户会议中造成尴尬。</p>
 
             <h2 id="copilot">Teams vs Copilot vs 第三方工具</h2>
 
             <p>Microsoft 的 Teams Copilot（属于每月 $30的 Microsoft 365 Copilot 附加组件）提供 AI 会议摘要、行动项目和实时转录。但是，Copilot 不能替代会议录制——它是补充。您仍需要启用 Teams 录制才能捕获完整会议。</p>
 
-            <p><strong>关键区别：</strong>Copilot 从 Teams 内置转录生成摘要，而第三方机器人（Otter.ai、Fireflies）作为参与者加入您的会议。从2026年5月开始，Microsoft 将限制第三方机器人通过其 API 访问 Teams 会议，推动组织使用原生工具。</p>
+            <p><strong>关键区别：</strong>Copilot 从 Teams 内置转录生成摘要，而第三方工具（Otter.ai、Fireflies）默认以机器人身份加入您的会议。从2026年5月开始，Microsoft 将限制第三方机器人通过其 API 访问 Teams 会议，推动组织使用原生工具。</p>
 
             <p><strong>为什么这很重要：</strong>如果您依赖基于机器人的录制器，当 Microsoft 执行这些限制时，您可能会失去访问权限。像 mono 这样的本地录制工具独立于 Microsoft 的 API 工作——它们直接捕获您的系统音频，因此无论政策如何变化都会继续工作。</p>
 
@@ -340,7 +340,7 @@
 
             <p><strong>有 M365 许可证且透明度没问题？</strong>如果您是组织者且每个人都期望录制，Teams 内置录制是最简单的。</p>
 
-            <p><strong>需要 CRM 集成的团队？</strong>Fathom 或 Otter.ai 等基于机器人的工具提供团队功能和集成，但每个人都能看到机器人，您的音频会发送到他们的服务器。</p>
+            <p><strong>需要 CRM 集成的团队？</strong>Fathom 或 Otter.ai 等工具提供团队功能和集成，但您的音频会发送到他们的服务器，而且默认情况下每个人都能看到机器人。</p>
 
             <p><strong>作为来宾或外部参与者录制？</strong>mono 或 OBS 是您唯一的选择——外部用户无法使用 Teams 内置录制。</p>
 

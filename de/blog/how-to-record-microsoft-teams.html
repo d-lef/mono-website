@@ -44,7 +44,7 @@
                     <li><strong>Beste Gesamtwahl:</strong> mono — kein Bot, lokale KI-Transkription, einmalig $50</li>
                     <li><strong>Beste kostenlose Option:</strong> OBS Studio — kein Bot, Einrichtung erforderlich, keine Transkription</li>
                     <li><strong>Integriert (sichtbar):</strong> Teams native Aufnahme — benachrichtigt alle, erfordert M365-Lizenz</li>
-                    <li><strong>Bot-basiert:</strong> Otter.ai, Fireflies, Fathom — sichtbarer Bot tritt dem Meeting bei</li>
+                    <li><strong>Cloud-Tools:</strong> Otter.ai, Fireflies, Fathom — standardmäßig mit Bot, am Desktop auf Wunsch ohne</li>
                 </ul>
             </div>
 
@@ -55,7 +55,7 @@
                     <li><a href="#mono">Methode 1: mono (Empfohlen)</a></li>
                     <li><a href="#obs">Methode 2: OBS Studio (Kostenlos)</a></li>
                     <li><a href="#builtin">Methode 3: Teams integrierte Aufnahme</a></li>
-                    <li><a href="#bots">Methode 4: Bot-basierte Rekorder</a></li>
+                    <li><a href="#bots">Methode 4: Rekorder, die standardmäßig als Bot beitreten</a></li>
                     <li><a href="#copilot">Teams vs Copilot vs Drittanbieter-Tools</a></li>
                     <li><a href="#troubleshooting">Aufnahmeprobleme beheben</a></li>
                     <li><a href="#permissions">Teams-Aufnahmeberechtigungen</a></li>
@@ -97,7 +97,7 @@
                         <tr>
                             <td>Otter.ai</td>
                             <td>$16.99/mo</td>
-                            <td>Ja (Bot tritt bei)</td>
+                            <td>Standardmäßig; am Desktop optional</td>
                             <td>Ja (Cloud)</td>
                         </tr>
                     </tbody>
@@ -191,21 +191,21 @@
 
             <p><strong>Nachteile:</strong> Erfordert M365 Business/Enterprise-Lizenz, sichtbare Benachrichtigung für alle Teilnehmer, Aufnahmen laufen standardmäßig nach 120 Tagen ab, in der Cloud gespeichert (Datenschutzbedenken für manche), erfordert Admin zur Aktivierung der Transkription.</p>
 
-            <h2 id="bots">Methode 4: Bot-basierte Rekorder (Otter.ai, Fireflies, Fathom)</h2>
+            <h2 id="bots">Methode 4: Rekorder, die standardmäßig als Bot beitreten (Otter.ai, Fireflies, Fathom)</h2>
 
-            <p>Tools wie Otter.ai, Fireflies und Fathom funktionieren, indem sie deinem Teams-Meeting als Bot-Teilnehmer beitreten. Der Bot erscheint in der Teilnehmerliste mit einem Namen wie "Otter.ai's Notetaker" oder "Fireflies.ai Notetaker". Dein Audio wird auf deren Server zur Transkription hochgeladen.</p>
+            <p>Standardmäßig treten Tools wie Otter.ai, Fireflies und Fathom deinem Teams-Meeting als Bot-Teilnehmer bei. Der Bot erscheint in der Teilnehmerliste mit einem Namen wie "Otter.ai's Notetaker" oder "Fireflies.ai Notetaker". Dein Audio wird auf deren Server zur Transkription hochgeladen. Alle drei haben auch einen Desktop-Modus ohne Bot, wenn du ihn wählst.</p>
 
-            <p>Diese Tools bieten Teamfunktionen, CRM-Integrationen und KI-generierte Zusammenfassungen. Allerdings sieht jeder im Meeting den Bot, was bei Kundengesprächen oder sensiblen Diskussionen problematisch sein kann. Einige Organisationen blockieren diese Bots vollständig.</p>
+            <p>Diese Tools bieten Teamfunktionen, CRM-Integrationen und KI-generierte Zusammenfassungen. Allerdings sieht im Standardmodus jeder im Meeting den Bot, was bei Kundengesprächen oder sensiblen Diskussionen problematisch sein kann. Einige Organisationen blockieren diese Bots vollständig.</p>
 
             <p><strong>Vorteile:</strong> Einfache Einrichtung, hochwertige Transkription, KI-Zusammenfassungen und Aufgaben, Team-Kollaborationsfunktionen, Integrationen mit Salesforce, HubSpot und anderen Tools.</p>
 
-            <p><strong>Nachteile:</strong> Bot ist für alle Teilnehmer sichtbar, Audio wird auf Cloud-Server von Drittanbietern hochgeladen, monatliche Abonnementgebühren (10–$30/Monat), kann durch IT-Richtlinien blockiert werden, erzeugt Unbehagen bei Kundenmeetings.</p>
+            <p><strong>Nachteile:</strong> Bot ist standardmäßig für alle Teilnehmer sichtbar, Audio wird auf Cloud-Server von Drittanbietern hochgeladen, monatliche Abonnementgebühren (10–$30/Monat), kann durch IT-Richtlinien blockiert werden, erzeugt Unbehagen bei Kundenmeetings.</p>
 
             <h2 id="copilot">Teams vs Copilot vs Drittanbieter-Tools</h2>
 
             <p>Microsofts Copilot in Teams (Teil des $30/Monat Copilot für Microsoft 365-Add-ons) bietet KI-Meeting-Zusammenfassungen, Aktionspunkte und Echtzeit-Transkription. Copilot ersetzt jedoch nicht die Meeting-Aufnahme — es ergänzt sie. Du benötigst weiterhin die aktivierte Teams-Aufnahme, um das vollständige Meeting zu erfassen.</p>
 
-            <p><strong>Wichtiger Unterschied:</strong> Copilot generiert Zusammenfassungen aus der integrierten Teams-Transkription, während Drittanbieter-Bots (Otter.ai, Fireflies) deinem Meeting als Teilnehmer beitreten. Ab Mai 2026 schränkt Microsoft den Zugang von Drittanbieter-Bots zu Teams-Meetings über ihre API ein und drängt Organisationen zu nativen Tools.</p>
+            <p><strong>Wichtiger Unterschied:</strong> Copilot generiert Zusammenfassungen aus der integrierten Teams-Transkription, während Drittanbieter-Tools (Otter.ai, Fireflies) deinem Meeting standardmäßig als Bot beitreten. Ab Mai 2026 schränkt Microsoft den Zugang von Drittanbieter-Bots zu Teams-Meetings über ihre API ein und drängt Organisationen zu nativen Tools.</p>
 
             <p><strong>Warum das wichtig ist:</strong> Wenn du auf Bot-basierte Rekorder angewiesen bist, könntest du den Zugang verlieren, wenn Microsoft diese Einschränkungen durchsetzt. Lokale Aufnahmetools wie mono arbeiten unabhängig von Microsofts API — sie erfassen deinen Systemton direkt, sodass sie unabhängig von Richtlinienänderungen weiter funktionieren.</p>
 
@@ -340,7 +340,7 @@
 
             <p><strong>M365-Lizenz und Transparenz ist in Ordnung?</strong> Die integrierte Teams-Aufnahme ist am einfachsten, wenn du der Organisator bist und alle die Aufnahme erwarten.</p>
 
-            <p><strong>Team mit CRM-Integrationsbedarf?</strong> Bot-basierte Tools wie Fathom oder Otter.ai bieten Teamfunktionen und Integrationen, aber jeder sieht den Bot und dein Audio geht an deren Server.</p>
+            <p><strong>Team mit CRM-Integrationsbedarf?</strong> Tools wie Fathom oder Otter.ai bieten Teamfunktionen und Integrationen, aber dein Audio geht an deren Server, und standardmäßig sieht jeder den Bot.</p>
 
             <p><strong>Aufnahme als Gast oder externer Teilnehmer?</strong> mono oder OBS sind deine einzigen Optionen — die integrierte Teams-Aufnahme ist für externe Benutzer nicht verfügbar.</p>
 
