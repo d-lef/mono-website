@@ -148,18 +148,8 @@
     stepBtns.forEach(function(b,k){b.addEventListener('click',function(){jumpTo(k)})});
     srcBtns.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.src!==src)setSrc(b.dataset.src);jumpTo(0)})});
 
-    function fit(){
-      var w=slot.clientWidth;if(!w)return;
-      var narrow=w<600,dw=narrow?420:1040,dh=narrow?540:620,k=Math.min(w/dw,narrow?1.15:1.5);
-      /* every screen size: the whole band (switch, screen, steps, caption) fits the smallest visible height (100svh) */
-      var rest=band.querySelector('.in').offsetHeight-demo.offsetHeight,svh=svhProbe.offsetHeight||window.innerHeight;
-      k=Math.max(narrow?.55:.4,Math.min(k,(svh-rest-2)/dh));
-      demo.classList.toggle('narrow',narrow);
-      screen.style.setProperty('--k',k);screen.style.left=((w-dw*k)/2)+'px';
-      demo.style.height=(dh*k)+'px';
-    }
-    var band=demo.closest('.night'),svhProbe=document.createElement('div');
-    svhProbe.style.cssText='position:fixed;top:0;left:-9px;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(svhProbe);
+    /* the size is first set by the small script right after the demo (build.py), before the first paint */
+    var fit=window.monoFit;
     new ResizeObserver(fit).observe(slot);window.addEventListener('resize',fit);fit();fit();
     setSrc('video');
     if(reduce){t=stepEnd[3]-1}
@@ -215,9 +205,9 @@
       return;
     }
     if(fv.classList.contains('v-ai')){
-      var dds=[].slice.call(fv.querySelectorAll('.dd')),note=fv.querySelector('.js-note'),plan=[[0,0,0],[1,1,1],[0,3,4]],p=0;
+      var dds=[].slice.call(fv.querySelectorAll('.dd')),note=fv.querySelector('.js-note'),plan=[[0,0,0],[1,1,2]],p=0;
       function pick(dd,val){dd.dataset.v=val;[].forEach.call(dd.querySelectorAll('li[data-v]'),function(li){var on=li.dataset.v===String(val);li.setAttribute('aria-selected',on);if(on)dd.querySelector('.ddv').textContent=li.textContent})}
-      function upd(){var used=[];dds.forEach(function(d){if(d.dataset.v!=='0'){var o=d.querySelector('.ddv').textContent.split(' · ')[0];if(used.indexOf(o)<0)used.push(o)}});
+      function upd(){var used=[];dds.forEach(function(d){d.querySelector('li[data-v="'+d.dataset.v+'"]').dataset.to.split('|').forEach(function(o){if(o&&used.indexOf(o)<0)used.push(o)})});
         note.textContent=used.length?note.dataset.online.replace('{list}',used.join(', ')):note.dataset.local}
       function shut(dd){var m=dd.querySelector('.ddm'),b=dd.querySelector('.ddb');if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false')}
       function items(dd){return [].slice.call(dd.querySelectorAll('li[data-v]'))}
@@ -246,13 +236,7 @@
   var wd=document.getElementById('windlg');
   if(wd&&wd.showModal)document.querySelectorAll('a[href$=".exe"]').forEach(function(a){a.addEventListener('click',function(){if(!/\.exe$/.test(a.href))return;setTimeout(function(){try{wd.showModal()}catch(e){}},400)})});
 
-  /* ═════ download: guess the visitor's computer ═════ */
-  var ua=navigator.userAgent||'',mobile=document.documentElement.classList.contains('touchonly');
-  if(mobile)document.querySelectorAll('[data-os-label]').forEach(function(a){if(a.dataset.mob)a.textContent=a.dataset.mob});
-  var os=mobile?'':(/Macintosh|Mac OS X/.test(ua)?'mac':(/Windows/.test(ua)?'win':''));
-  document.querySelectorAll('[data-os-label]').forEach(function(a){if(os&&a.dataset[os])a.textContent=a.dataset[os]});
-  if(os==='mac')document.querySelectorAll('[data-dlmain]').forEach(function(m){m.textContent=m.dataset.mac;m.href=m.dataset.macHref});
-  if(os==='mac'){document.querySelectorAll('.dlrow').forEach(function(r){var b=r.children;if(b.length<2)return;b[0].classList.replace('primary','quiet');b[1].classList.replace('quiet','primary');r.insertBefore(b[1],b[0])})}
+  /* which computer: decided in the head before the first paint, and shown by CSS (.for-win, .for-mac, .for-mob) */
 
   /* ═════ forms: the send button stays off until every field is filled in (no browser bubbles) ═════ */
   function gate(f){var b=f.querySelector('button[type=submit],button:not([type])');function u(){if(!f._busy)b.disabled=!f.checkValidity()}

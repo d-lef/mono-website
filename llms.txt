@@ -1,12 +1,12 @@
 # mono
 
-> mono is a desktop app for Windows and macOS that records calls and meetings from any app without a bot joining, then writes the transcript and summary on your own computer. $50 once, no subscription. The first recording is free.
+> mono is a desktop app for Windows and macOS that records calls and meetings from any app without a bot joining, then writes the transcript and summary on your own computer. $50 once, no subscription. Free trial with no time limit, one recording at a time.
 
 Last updated: 26 December 2026
 
 ## Key facts
 - Price: $50 one-time payment, all updates included, full refund within 14 days
-- Free version: records one meeting in full, with transcript, summary and Ask
+- Free trial: no time limit, one recording at a time, with transcript, summary and Ask
 - Platforms: Windows 10 and 11, macOS (Apple Silicon and Intel)
 - Works with any app that makes sound on the computer: Zoom, Microsoft Teams, Google Meet, Slack, Discord, WhatsApp, Telegram, Viber, calls in the browser, and in-person talks through the microphone
 - No bot joins the call and nothing appears in it. Recording laws differ by country; asking for consent where needed is up to the user
