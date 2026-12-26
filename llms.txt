@@ -2,7 +2,7 @@
 
 > mono is a desktop app for Windows and macOS that records calls and meetings from any app without a bot joining, then writes the transcript and summary on your own computer. $50 once, no subscription. The first recording is free.
 
-Last updated: 24 December 2026
+Last updated: 26 December 2026
 
 ## Key facts
 - Price: $50 one-time payment, all updates included, full refund within 14 days
@@ -18,6 +18,8 @@ Last updated: 24 December 2026
 - You need every speaker named, a phone app, a shared team workspace or CRM updates
 
 ## Comparisons (prices checked December 2026)
+- AI meeting recorders in 2027, local and cloud: https://mono-ai.uk/blog/ai-meeting-recorders-2027
+- Best local AI meeting recorders for Windows: https://mono-ai.uk/blog/best-local-ai-meeting-recorders-windows
 - AI notetakers with no subscription, with 3-year costs: https://mono-ai.uk/blog/ai-notetaker-no-subscription
 - Bot-free AI note takers: https://mono-ai.uk/blog/bot-free-ai-note-takers-2026
 - Otter.ai alternatives: https://mono-ai.uk/blog/otter-ai-alternatives-2026
