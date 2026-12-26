@@ -1,10 +1,10 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как использовать бесплатный тариф Gemini и не получить блокировку — mono</title><meta name="description" content="У Gemini API от Google щедрый бесплатный тариф, но если слишком часто упираться в лимиты, ваш ключ отзовут. Вот как отслеживать использование в коде и оставаться в пределах лимитов."><link rel="canonical" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Как использовать бесплатный тариф Gemini и не получить блокировку"><meta property="og:description" content="У Gemini API от Google щедрый бесплатный тариф, но если слишком часто упираться в лимиты, ваш ключ отзовут. Вот как отслеживать использование в коде и оставаться в пределах лимитов."><meta property="article:published_time" content="2026-06-06T00:00:00Z"><script type="application/ld+json">{
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Лимиты бесплатного тарифа Gemini API и как их не превысить</title><meta name="description" content="Лимиты бесплатного тарифа Gemini API в минуту и в день зависят от модели. Где посмотреть свои и код на Python, который считает запросы и вовремя останавливается."><link rel="canonical" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Лимиты бесплатного тарифа Gemini API и как их не превысить"><meta property="og:description" content="Лимиты бесплатного тарифа Gemini API в минуту и в день зависят от модели. Где посмотреть свои и код на Python, который считает запросы и вовремя останавливается."><meta property="article:published_time" content="2026-06-06T00:00:00Z"><script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Как использовать бесплатный тариф Gemini и не получить блокировку",
- "description": "У Gemini API от Google щедрый бесплатный тариф, но если слишком часто упираться в лимиты, ваш ключ отзовут. Вот как отслеживать использование в коде и оставаться в пределах лимитов.",
+ "headline": "Лимиты бесплатного тарифа Gemini API и как их не превысить",
+ "description": "Лимиты бесплатного тарифа Gemini API в минуту и в день зависят от модели. Где посмотреть свои и код на Python, который считает запросы и вовремя останавливается.",
  "datePublished": "2026-06-06",
- "dateModified": "2026-06-06",
+ "dateModified": "2026-12-26",
  "author": {
   "@type": "Person",
   "name": "Daniil Lefanov",
@@ -36,20 +36,20 @@
   <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/ru/" aria-label="mono, главная"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/ru/blog/">Блог</a><a class="btn primary sm" href="/ru/#download">Скачать</a></header><main><article class="post"><a class="back" href="/ru/blog/">← блог</a><header><span class="article-category">[Гайд]</span>
-            <h1 class="article-title">Как использовать бесплатный тариф Gemini и не получить блокировку</h1>
-            <p class="article-meta">6 июня 2026 · 7 мин чтения · Автор: Daniil Lefanov</p></header><div class="pbody"><p>У Gemini API от Google есть бесплатный тариф, которого хватает для реальной работы — транскрипция, сводки, чат, даже обработка аудио. Но есть подвох: если слишком часто упираться в лимиты запросов, Google не просто притормозит вас. Он полностью отзовёт ваш API-ключ, и придётся создавать новый.</p>
+            <h1 class="article-title">Лимиты бесплатного тарифа Gemini API и как их не превысить</h1>
+            <p class="article-meta">6 июня 2026 · Обновлено 26 декабря 2026 · 7 мин чтения · Автор: Daniil Lefanov</p></header><div class="pbody"><p>У Gemini API от Google есть бесплатный тариф, которого хватает для реальной работы — транскрипция, сводки, чат, даже обработка аудио. Но есть подвох: число запросов в минуту и в день ограничено, и запрос сверх лимита получает ошибку вместо ответа.</p>
 
-            <p>Это руководство показывает, как получить бесплатный API-ключ Gemini, каковы лимиты на самом деле и как писать код, который их не превышает. Мы используем приём, разработанный для <a href="/ru/">mono</a>, который работает уже месяцами без единого отзыва ключа.</p>
+            <p>Это руководство показывает, как получить бесплатный API-ключ Gemini, где посмотреть свои лимиты и как писать код, который их не превышает. Мы используем приём, разработанный для <a href="/ru/">mono</a>, программы записи встреч для Windows и Mac, которая стоит $50 один раз.</p>
 
             <div class="tldr">
                 <p class="tldr-label">Коротко</p>
                 <ol>
-                    <li>Бесплатный тариф: <strong>5 запросов/минуту</strong> и <strong>20 запросов/день</strong></li>
+                    <li>Бесплатный тариф: есть лимит в минуту и лимит в день, например <strong>5 в минуту</strong> и <strong>20 в день</strong></li>
                     <li>Не ждите ошибок 429 — считайте запросы сами</li>
                     <li>Сохраняйте дневной счётчик в файл, чтобы он переживал перезапуски</li>
                     <li>Добавьте 30-минутную паузу, если всё же получили 429</li>
                     <li>Держите наготове резервного провайдера на случай достижения лимита</li></ol>
-            <p>Эти числа — пример: лимиты у каждой модели свои, и Google часто их меняет. 23 декабря 2026 года AI Studio показывал для одной бесплатной модели 5 запросов в минуту и 20 в день. Свои лимиты смотрите в AI Studio, на странице использования и лимитов ключа, и подставьте их в код ниже.</p>
+            <p>Эти числа — пример: лимиты у каждой модели свои, и Google больше не указывает их в документации. 23 декабря 2026 года AI Studio показывал для одной бесплатной модели 5 запросов в минуту и 20 в день. Свои лимиты смотрите <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">в AI Studio</a> и подставьте их в код ниже.</p>
             </div>
 
             <h2>Шаг 1 — Получите бесплатный API-ключ</h2>
@@ -61,10 +61,12 @@
                 <figcaption>Создание API-ключа в Google AI Studio. Дайте ему узнаваемое имя и нажмите Create.</figcaption>
             </figure>
 
-            <p>Вот и всё — без кредитной карты, без настройки оплаты. Ключ сразу работает с лимитами бесплатного тарифа.</p>
+            <p>Вот и всё, оплату настраивать не нужно. Ключ работает с лимитами бесплатного тарифа. Некоторые проекты Google сначала просит подтвердить.</p>
+
+            <p>Что Google и другие бесплатные сервисы делают с вашим текстом, мы описали в статье <a href="free-ai-meeting-notes">о бесплатных ИИ-заметках со встреч</a>. Локальному ИИ в <a href="/ru/">mono</a> ключ не нужен, и лимитов у него нет: расшифровка и сводка делаются на вашем компьютере.</p>
 
             <div class="tip-box">
-                <p><strong>Берегите свой ключ.</strong> Любой, у кого есть ваш ключ, может расходовать вашу квоту (и довести до отзыва). Храните его в переменной окружения или менеджере секретов, а не в коде.</p>
+                <p><strong>Берегите свой ключ.</strong> Любой, у кого есть ваш ключ, может израсходовать вашу квоту. Храните его в переменной окружения или менеджере секретов, а не в коде.</p>
             </div>
 
             <h2>Шаг 2 — Разберитесь с лимитами</h2>
@@ -76,7 +78,7 @@
                     <thead>
                         <tr>
                             <th>Лимит</th>
-                            <th>Значение</th>
+                            <th>Пример (23 декабря 2026)</th>
                             <th>Сброс</th>
                         </tr>
                     </thead>
@@ -84,7 +86,7 @@
                         <tr>
                             <td><strong>RPM</strong> (запросов в минуту)</td>
                             <td>5</td>
-                            <td>Скользящее окно 60 секунд</td>
+                            <td>Каждую минуту</td>
                         </tr>
                         <tr>
                             <td><strong>RPD</strong> (запросов в день)</td>
@@ -95,15 +97,15 @@
                 </table>
             </div>
 
-            <p>Есть ещё лимит на токены (около 250 000 токенов в минуту), но на практике вы сначала упрётесь в RPM или RPD, если только не отправляете огромные документы.</p>
+            <p>Есть ещё лимит на токены в минуту (TPM). С короткими запросами вы обычно раньше упрётесь в RPM или RPD.</p>
 
             <div class="warning-box">
-                <p><strong>Настоящий риск — не 429.</strong> Когда вы превышаете лимит, Google возвращает ошибку 429 "Too Many Requests". Это нормально — можно повторить позже. Проблема в том, что если ваш код продолжает ловить 429, срабатывает система обнаружения злоупотреблений Google и отзывает ключ. Тогда придётся создавать новый, а старый код перестаёт работать.</p>
+                <p><strong>Что бывает сверх лимита.</strong> Google возвращает ошибку 429, и ваш запрос остаётся без ответа. Если исчерпан дневной лимит, придётся ждать полуночи по тихоокеанскому времени. <a href="https://ai.google.dev/gemini-api/docs/troubleshooting" target="_blank" rel="noopener">Google советует</a> повторить запрос позже и каждый раз ждать дольше.</p>
             </div>
 
             <h2>Шаг 3 — Отслеживайте использование заранее</h2>
 
-            <p>Ключевая мысль: <strong>не ждите ошибок 429</strong>. Вместо этого считайте свои запросы сами и останавливайтесь до достижения лимита. Так Google никогда не сочтёт вас нарушителем.</p>
+            <p>Ключевая мысль: <strong>не ждите ошибок 429</strong>. Вместо этого считайте свои запросы сами и останавливайтесь до достижения лимита. Так ваше приложение заранее знает, когда нужно подождать.</p>
 
             <p>Вот приём на Python:</p>
 
@@ -219,9 +221,9 @@ def is_available():
             <p>Варианты:</p>
 
             <ul>
-                <li><strong>OpenAI</strong> — нет бесплатного тарифа, но GPT-4.1 Mini дёшев (доли цента за запрос)</li>
-                <li><strong>Anthropic Claude</strong> — тоже без бесплатного тарифа, Claude Haiku по схожей цене</li>
-                <li><strong>Локальные модели</strong> — бесплатно и без ограничений, но нужно приличное железо</li>
+                <li><strong>OpenAI</strong> — нет бесплатного тарифа, но небольшие модели стоят дёшево</li>
+                <li><strong>Anthropic Claude</strong> — тоже без бесплатного тарифа, но Claude Haiku у них недорогая модель</li>
+                <li><strong>Локальные модели</strong> — бесплатно, без дневного лимита, на вашем компьютере</li>
             </ul>
 
             <p>Приём прост:</p>
@@ -255,7 +257,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 GEMINI_API_KEY = "your-key-here"  # Use env var in production
-API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 STATE_FILE = Path("gemini_rate.json")
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
@@ -342,15 +344,15 @@ def generate(prompt):
             <h2>Частые вопросы</h2>
 
             <h3>А если мне нужно больше 20 запросов в день?</h3>
-            <p>Есть три варианта: создать несколько API-ключей (рискованно — Google может заметить), перейти на платный тариф (от $0,075 за миллион входных токенов) или использовать резервного провайдера для излишка.</p>
+            <p>Есть два варианта: перевести проект на платный тариф или отправлять остальное резервному провайдеру. Дополнительные API-ключи не помогут: <a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank" rel="noopener">Google считает лимиты на проект, а не на ключ</a>. На платном тарифе Gemini 3.5 Flash-Lite стоит <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">$0,30 за миллион входных токенов и $2,50 за миллион выходных</a> (декабрь 2026).</p>
 
             <h3>Работает ли бесплатный тариф для транскрипции аудио?</h3>
-            <p>Да. Gemini 2.5 Flash может транскрибировать аудио напрямую — отправьте аудио в base64 и попросите его расшифровать. Действуют те же лимиты запросов.</p>
+            <p>Да. Gemini 3.5 Flash-Lite может транскрибировать аудио напрямую — отправьте аудио в base64 и попросите его расшифровать. Запросы с аудио тоже идут в счёт лимитов. Чтобы расшифровывать без лимитов, возьмите <a href="/ru/">mono</a>: его локальный ИИ работает на вашем компьютере.</p>
 
             <h3>Почему тихоокеанское время для ежедневного сброса?</h3>
             <p>Именно тогда Google сбрасывает счётчик. Если вы в другом часовом поясе и сбрасываете в свою местную полночь, ваш счёт не совпадёт с Google.</p>
 
             <h3>Можно ли использовать это для рабочего приложения?</h3>
-            <p>С резервом — да. Без него вы упрётесь в дневной лимит при активном использовании. Бесплатный тариф лучше всего для личных проектов или как способ сэкономить рядом с платным провайдером.</p>
+            <p>Сначала проверьте условия Google: если у приложения есть пользователи в Европейской экономической зоне, Швейцарии или Великобритании, <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">для них можно использовать только платный сервис</a>. В других странах добавьте резерв, иначе при активном использовании вы упрётесь в дневной лимит. Бесплатный тариф лучше всего для личных проектов или как способ сэкономить рядом с платным провайдером.</p>
 
             <div class="cta"><span class="wm">mono</span><p class="desk-only"><b>$50 один раз, навсегда ваше.</b> Незаметно записывает любой звонок на Windows и Mac. Бесплатно и без ограничения по времени, по одной записи.</p><a class="btn primary desk-only" href="/ru/#download">Скачать</a><div class="mob-only ctamob"><p>Приложение для компьютера, Windows и Mac. Бесплатно и без ограничения по времени, по одной записи.</p><form class="sendlink" novalidate data-sendlink action="https://forms.mono-ai.uk/send-desktop-link" method="post"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Ваша почта" aria-label="Ваша почта"><input type="hidden" name="name" value=""><button class="btn primary" type="submit">Прислать ссылку</button></form><p class="sent" role="status" hidden>Отправлено. Откройте письмо на компьютере.</p></div></div></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/ru/" aria-label="mono, главная"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/ru/blog/">Блог</a><a href="/privacy">Конфиденциальность</a><a href="/refund">Возврат</a><a href="/terms">Условия</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="Тема" title="Тема"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>Авто</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>Светлая</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>Тёмная</span></button></li></ul></details><details class="langpick"><summary aria-label="Язык"><svg class="ic"><use href="#i-globe"/></svg><span>Русский</span></summary><ul><li><a href="/blog/gemini-free-tier-rate-limits" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/gemini-free-tier-rate-limits" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/gemini-free-tier-rate-limits" data-lang="es" hreflang="es">Español</a></li><li><a href="/fr/blog/gemini-free-tier-rate-limits" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/gemini-free-tier-rate-limits" data-lang="ru" hreflang="ru" aria-current="true">Русский</a></li><li><a href="/zh/blog/gemini-free-tier-rate-limits" data-lang="zh" hreflang="zh">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>Мы используем cookies, чтобы видеть, как пользуются сайтом.</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">ОК</button><button type="button" class="cno" data-consent="no">Без cookies</button></div></div><script src="/assets/site.eee1c949.js" defer></script></body></html>

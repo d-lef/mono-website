@@ -1,10 +1,10 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cómo usar la capa gratuita de Gemini sin que te bloqueen — mono</title><meta name="description" content="La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites."><link rel="canonical" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Cómo usar la capa gratuita de Gemini sin que te bloqueen"><meta property="og:description" content="La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites."><meta property="article:published_time" content="2026-06-06T00:00:00Z"><script type="application/ld+json">{
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Límites de la capa gratuita de la API de Gemini y cómo respetarlos</title><meta name="description" content="La API gratuita de Gemini tiene límites por minuto y por día, según el modelo. Dónde ver los tuyos y código Python que cuenta las solicitudes y para a tiempo."><link rel="canonical" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="de" href="https://mono-ai.uk/de/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="en" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="es" href="https://mono-ai.uk/es/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="fr" href="https://mono-ai.uk/fr/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="ru" href="https://mono-ai.uk/ru/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="zh" href="https://mono-ai.uk/zh/blog/gemini-free-tier-rate-limits"><link rel="alternate" hreflang="x-default" href="https://mono-ai.uk/blog/gemini-free-tier-rate-limits"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="mono"><meta property="og:image" content="https://mono-ai.uk/og-image.png"><meta property="og:type" content="article"><meta property="og:title" content="Límites de la capa gratuita de la API de Gemini y cómo respetarlos"><meta property="og:description" content="La API gratuita de Gemini tiene límites por minuto y por día, según el modelo. Dónde ver los tuyos y código Python que cuenta las solicitudes y para a tiempo."><meta property="article:published_time" content="2026-06-06T00:00:00Z"><script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Cómo usar la capa gratuita de Gemini sin que te bloqueen",
- "description": "La API de Gemini de Google tiene una capa gratuita generosa, pero si superas los límites con demasiada frecuencia, revocan tu clave. Aquí te mostramos cómo controlar tu uso en el código y mantenerte dentro de los límites.",
+ "headline": "Límites de la capa gratuita de la API de Gemini y cómo respetarlos",
+ "description": "La API gratuita de Gemini tiene límites por minuto y por día, según el modelo. Dónde ver los tuyos y código Python que cuenta las solicitudes y para a tiempo.",
  "datePublished": "2026-06-06",
- "dateModified": "2026-06-06",
+ "dateModified": "2026-12-26",
  "author": {
   "@type": "Person",
   "name": "Daniil Lefanov",
@@ -36,20 +36,20 @@
   <symbol id="i-back15" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/es/" aria-label="Inicio de mono"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/es/blog/">Blog</a><a class="btn primary sm" href="/es/#download">Descargar</a></header><main><article class="post"><a class="back" href="/es/blog/">← blog</a><header><span class="article-category">[Guía]</span>
-            <h1 class="article-title">Cómo usar la capa gratuita de Gemini sin que te bloqueen</h1>
-            <p class="article-meta">6 jun 2026 · 7 min de lectura · Por Daniil Lefanov</p></header><div class="pbody"><p>La API de Gemini de Google tiene una capa gratuita lo bastante buena para trabajo real — transcripción, resúmenes, chat, incluso procesamiento de audio. Pero hay una trampa: si superas los límites de frecuencia con demasiada frecuencia, Google no solo te ralentiza. Revoca por completo tu clave de API, y tienes que crear una nueva.</p>
+            <h1 class="article-title">Límites de la capa gratuita de la API de Gemini y cómo respetarlos</h1>
+            <p class="article-meta">6 jun 2026 · Actualizado el 27 dic 2026 · 7 min de lectura · Por Daniil Lefanov</p></header><div class="pbody"><p>La API de Gemini de Google tiene una capa gratuita lo bastante buena para trabajo real — transcripción, resúmenes, chat, incluso procesamiento de audio. Pero hay una trampa: el número de solicitudes por minuto y por día es limitado, y una solicitud por encima del límite recibe un error en lugar de una respuesta.</p>
 
-            <p>Esta guía te muestra cómo obtener una clave de API gratuita de Gemini, cuáles son realmente los límites y cómo escribir código que se mantenga dentro de ellos. Usaremos un patrón que desarrollamos para <a href="/es/">mono</a> que ha funcionado durante meses sin una sola revocación de clave.</p>
+            <p>Esta guía te muestra cómo obtener una clave de API gratuita de Gemini, dónde ver tus límites y cómo escribir código que se mantenga dentro de ellos. Usaremos un patrón que desarrollamos para <a href="/es/">mono</a>, una grabadora de reuniones para Windows y Mac que cuesta $50 una sola vez.</p>
 
             <div class="tldr">
                 <p class="tldr-label">La versión corta</p>
                 <ol>
-                    <li>Capa gratuita: <strong>5 solicitudes/minuto</strong> y <strong>20 solicitudes/día</strong></li>
+                    <li>Capa gratuita: hay un límite por minuto y otro por día, por ejemplo <strong>5 por minuto</strong> y <strong>20 al día</strong></li>
                     <li>No esperes a los errores 429 — cuenta las solicitudes tú mismo</li>
                     <li>Guarda tu conteo diario en un archivo para que sobreviva a los reinicios</li>
                     <li>Añade una espera de 30 minutos si alguna vez recibes un 429</li>
                     <li>Ten listo un proveedor de respaldo para cuando alcances el límite</li></ol>
-            <p>Estas cifras son un ejemplo: los límites dependen del modelo y Google los cambia a menudo. El 23 de diciembre de 2026, AI Studio mostraba 5 solicitudes por minuto y 20 al día para un modelo gratuito. Consulta tus propios límites en AI Studio, en la página de uso y límites de la clave, y ponlos en el código de abajo.</p>
+            <p>Estas cifras son un ejemplo: los límites dependen del modelo y Google ya no los publica en su documentación. El 23 de diciembre de 2026, AI Studio mostraba 5 solicitudes por minuto y 20 al día para un modelo gratuito. Consulta tus propios límites <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener">en AI Studio</a> y ponlos en el código de abajo.</p>
             </div>
 
             <h2>Paso 1 — Consigue una clave de API gratuita</h2>
@@ -61,10 +61,12 @@
                 <figcaption>Creando una clave de API en Google AI Studio. Ponle un nombre que reconozcas y haz clic en Crear.</figcaption>
             </figure>
 
-            <p>Eso es todo — sin tarjeta de crédito, sin configuración de facturación. La clave funciona de inmediato con los límites de la capa gratuita.</p>
+            <p>Eso es todo: no hay que configurar la facturación. La clave funciona con los límites de la capa gratuita. En algunos proyectos, Google pide antes una verificación.</p>
+
+            <p>Qué hacen Google y los demás servicios gratuitos con tu texto lo explicamos en <a href="free-ai-meeting-notes">IA gratuita para notas de reuniones</a>. La IA local de <a href="/es/">mono</a> no necesita clave ni tiene límites: la transcripción y el resumen se hacen en tu ordenador.</p>
 
             <div class="tip-box">
-                <p><strong>Mantén tu clave segura.</strong> Cualquiera con tu clave puede usar tu cuota (y hacer que la revoquen). Guárdala en una variable de entorno o un gestor de secretos, no en tu código.</p>
+                <p><strong>Mantén tu clave segura.</strong> Cualquiera con tu clave puede gastar tu cuota. Guárdala en una variable de entorno o un gestor de secretos, no en tu código.</p>
             </div>
 
             <h2>Paso 2 — Entiende los límites</h2>
@@ -76,7 +78,7 @@
                     <thead>
                         <tr>
                             <th>Límite</th>
-                            <th>Valor</th>
+                            <th>Ejemplo (23 dic 2026)</th>
                             <th>Se reinicia</th>
                         </tr>
                     </thead>
@@ -84,7 +86,7 @@
                         <tr>
                             <td><strong>RPM</strong> (solicitudes por minuto)</td>
                             <td>5</td>
-                            <td>Ventana móvil de 60 segundos</td>
+                            <td>Cada minuto</td>
                         </tr>
                         <tr>
                             <td><strong>RPD</strong> (solicitudes por día)</td>
@@ -95,15 +97,15 @@
                 </table>
             </div>
 
-            <p>También hay un límite de tokens (alrededor de 250 000 tokens por minuto), pero en la práctica alcanzarás RPM o RPD primero, a menos que envíes documentos enormes.</p>
+            <p>También hay un límite de tokens por minuto (TPM). Con solicitudes cortas, lo normal es llegar antes al RPM o al RPD.</p>
 
             <div class="warning-box">
-                <p><strong>El verdadero riesgo no es el 429.</strong> Cuando superas el límite, Google devuelve un error 429 "Too Many Requests". Eso está bien — puedes reintentar más tarde. El problema es que si tu código sigue recibiendo 429, la detección de abuso de Google se activa y revoca tu clave. Entonces tienes que crear una nueva y tu código antiguo deja de funcionar.</p>
+                <p><strong>Qué pasa si superas el límite.</strong> Google devuelve un error 429 y tu solicitud se queda sin respuesta. Si es el límite diario, toca esperar hasta la medianoche, hora del Pacífico. <a href="https://ai.google.dev/gemini-api/docs/troubleshooting" target="_blank" rel="noopener">El consejo de Google</a> es volver a intentarlo más tarde y esperar un poco más cada vez.</p>
             </div>
 
             <h2>Paso 3 — Controla tu uso de forma proactiva</h2>
 
-            <p>La idea clave es: <strong>no esperes a los errores 429</strong>. En su lugar, cuenta tus solicitudes tú mismo y detente antes de alcanzar el límite. Así Google nunca te ve como abusivo.</p>
+            <p>La idea clave es: <strong>no esperes a los errores 429</strong>. En su lugar, cuenta tus solicitudes tú mismo y detente antes de alcanzar el límite. Así tu app sabe de antemano cuándo tiene que esperar.</p>
 
             <p>Aquí está el patrón en Python:</p>
 
@@ -219,9 +221,9 @@ def is_available():
             <p>Opciones:</p>
 
             <ul>
-                <li><strong>OpenAI</strong> — sin capa gratuita, pero GPT-4.1 Mini es barato (fracciones de centavo por solicitud)</li>
-                <li><strong>Anthropic Claude</strong> — tampoco tiene capa gratuita, Claude Haiku tiene un precio similar</li>
-                <li><strong>Modelos locales</strong> — gratis e ilimitados, pero necesitan hardware decente</li>
+                <li><strong>OpenAI</strong> — sin capa gratuita, pero sus modelos pequeños son baratos</li>
+                <li><strong>Anthropic Claude</strong> — tampoco tiene capa gratuita, pero Claude Haiku es su modelo económico</li>
+                <li><strong>Modelos locales</strong> — gratis, sin límite diario y en tu propio ordenador</li>
             </ul>
 
             <p>El patrón es simple:</p>
@@ -255,7 +257,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 GEMINI_API_KEY = "your-key-here"  # Use env var in production
-API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 STATE_FILE = Path("gemini_rate.json")
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
@@ -342,15 +344,15 @@ def generate(prompt):
             <h2>Preguntas frecuentes</h2>
 
             <h3>¿Y si necesito más de 20 solicitudes por día?</h3>
-            <p>Tienes tres opciones: crear varias claves de API (arriesgado — Google podría notarlo), pasar a una capa de pago (desde $0.075 por millón de tokens de entrada) o usar un proveedor de respaldo para el exceso.</p>
+            <p>Tienes dos opciones: pasar el proyecto a la capa de pago o usar un proveedor de respaldo para el resto. Crear más claves de API no ayuda, porque <a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank" rel="noopener">Google cuenta los límites por proyecto, no por clave</a>. En la capa de pago, Gemini 3.5 Flash-Lite cuesta <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">$0.30 por millón de tokens de entrada y $2.50 por millón de tokens de salida</a> (diciembre de 2026).</p>
 
             <h3>¿Funciona la capa gratuita para transcripción de audio?</h3>
-            <p>Sí. Gemini 2.5 Flash puede transcribir audio directamente — envía el audio como base64 y pídele que lo transcriba. Se aplican los mismos límites de frecuencia.</p>
+            <p>Sí. Gemini 3.5 Flash-Lite puede transcribir audio directamente — envía el audio como base64 y pídele que lo transcriba. Las solicitudes de audio también cuentan para tus límites. Para transcribir sin límites, usa <a href="/es/">mono</a>: su IA local trabaja en tu propio ordenador.</p>
 
             <h3>¿Por qué hora del Pacífico para el reinicio diario?</h3>
             <p>Es cuando Google reinicia el contador. Si estás en otra zona horaria y reinicias a tu medianoche local, tu conteo no coincidirá con el de Google.</p>
 
             <h3>¿Puedo usar esto para una app en producción?</h3>
-            <p>Con un respaldo, sí. Sin él, alcanzarás el límite diario durante un uso intenso. La capa gratuita es mejor para proyectos personales o como ahorro de costes junto a un proveedor de pago.</p>
+            <p>Mira antes las condiciones de Google: si tu app tiene usuarios en el Espacio Económico Europeo, Suiza o el Reino Unido, <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">para ellos solo puedes usar el servicio de pago</a>. En los demás países, añade un respaldo o llegarás al límite diario cuando el uso sea intenso. La capa gratuita es mejor para proyectos personales o como ahorro de costes junto a un proveedor de pago.</p>
 
             <div class="cta"><span class="wm">mono</span><p class="desk-only"><b>$50 una vez, tuyo para siempre.</b> Graba cualquier llamada sin que se vea, en Windows y Mac. Prueba gratis sin límite de tiempo, una grabación a la vez.</p><a class="btn primary desk-only" href="/es/#download">Descargar</a><div class="mob-only ctamob"><p>Una app de escritorio para Windows y Mac. Prueba gratis sin límite de tiempo, una grabación a la vez.</p><form class="sendlink" novalidate data-sendlink action="https://forms.mono-ai.uk/send-desktop-link" method="post"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Tu correo" aria-label="Tu correo"><input type="hidden" name="name" value=""><button class="btn primary" type="submit">Envíame el enlace</button></form><p class="sent" role="status" hidden>Enviado. Ábrelo en tu ordenador.</p></div></div></div></article></main><footer class="foot"><div class="wrap"><div class="cols"><a class="brandrow" href="/es/" aria-label="Inicio de mono"><span class="eclipse"></span><span class="wm">mono</span></a><nav><a href="/es/blog/">Blog</a><a href="/privacy">Privacidad</a><a href="/refund">Reembolsos</a><a href="/terms">Términos</a><a href="mailto:support@mono-ai.uk">support@mono-ai.uk</a></nav><div class="picks"><details class="langpick themepick"><summary aria-label="Tema" title="Tema"><span class="tpi" data-t="auto"><svg class="ic"><use href="#i-auto"/></svg></span><span class="tpi" data-t="light"><svg class="ic"><use href="#i-sun"/></svg></span><span class="tpi" data-t="dark"><svg class="ic"><use href="#i-moon"/></svg></span></summary><ul><li><button type="button" data-theme-set="auto"><svg class="ic"><use href="#i-auto"/></svg><span>Automático</span></button></li><li><button type="button" data-theme-set="light"><svg class="ic"><use href="#i-sun"/></svg><span>Claro</span></button></li><li><button type="button" data-theme-set="dark"><svg class="ic"><use href="#i-moon"/></svg><span>Oscuro</span></button></li></ul></details><details class="langpick"><summary aria-label="Idioma"><svg class="ic"><use href="#i-globe"/></svg><span>Español</span></summary><ul><li><a href="/blog/gemini-free-tier-rate-limits" data-lang="en" hreflang="en">English</a></li><li><a href="/de/blog/gemini-free-tier-rate-limits" data-lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/blog/gemini-free-tier-rate-limits" data-lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="/fr/blog/gemini-free-tier-rate-limits" data-lang="fr" hreflang="fr">Français</a></li><li><a href="/ru/blog/gemini-free-tier-rate-limits" data-lang="ru" hreflang="ru">Русский</a></li><li><a href="/zh/blog/gemini-free-tier-rate-limits" data-lang="zh" hreflang="zh">简体中文</a></li></ul></details></div></div></div></footer></div><div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>Usamos cookies para ver cómo se usa el sitio.</p><div class="cbtns"><button type="button" class="btn primary sm" data-consent="yes">OK</button><button type="button" class="cno" data-consent="no">Sin cookies</button></div></div><script src="/assets/site.eee1c949.js" defer></script></body></html>

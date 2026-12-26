@@ -14,12 +14,12 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/de/" aria-label="mono Startseite"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/de/blog/">Blog</a><a class="btn primary sm" href="/de/#download">Download</a></header><main><article class="post"><a class="back" href="/de/blog/">← blog</a><header><span class="article-category">[Anleitung]</span>
             <h1 class="article-title">Microsoft Teams-Meetings aufzeichnen</h1>
-            <p class="article-meta">18. März 2026 · 8 Min. Lesezeit · Von Daniil Lefanov</p>
+            <p class="article-meta">18. März 2026 · Aktualisiert am 27. Dez. 2026 · 8 Min. Lesezeit · Von Daniil Lefanov</p>
             <p class="article-disclosure">Hinweis: mono ist unser Produkt. Wir haben es in diesen Leitfaden aufgenommen und versucht, fair zu sein, aber du solltest wissen, dass wir ein Interesse daran haben.</p></header><div class="pbody"><div class="tldr">
                 <p class="tldr-label">Zusammenfassung</p>
                 <ul>
                     <li><strong>Beste Gesamtwahl:</strong> mono — kein Bot, lokale KI-Transkription, einmalig $50</li>
-                    <li><strong>Beste kostenlose Option:</strong> OBS Studio — kein Bot, Einrichtung erforderlich, keine Transkription</li>
+                    <li><strong>Rohe Datei, kein Transkript:</strong> OBS Studio, kostenlos, kein Bot, Einrichtung erforderlich</li>
                     <li><strong>Integriert (sichtbar):</strong> Teams native Aufnahme — benachrichtigt alle, erfordert M365-Lizenz</li>
                     <li><strong>Cloud-Tools:</strong> Otter.ai, Fireflies, Fathom — standardmäßig mit Bot, am Desktop auf Wunsch ohne</li>
                 </ul>
@@ -217,7 +217,7 @@
                             <td data-l="Teams integriert">Nein</td>
                             <td data-l="+ Copilot">Ja</td>
                             <td data-l="Drittanbieter-Bots">Ja</td>
-                            <td data-l="Lokal (mono)">Demnächst</td>
+                            <td data-l="Lokal (mono)">Ja, auf deinem Computer</td>
                         </tr>
                         <tr>
                             <td data-l="Funktion">Sichtbarkeit</td>
@@ -311,15 +311,15 @@
 
             <h2>Welche Methode solltest du verwenden?</h2>
 
-            <p><strong>Transkription ohne Bot benötigt?</strong> mono zeichnet lokal auf und transkribiert automatisch, ohne dass jemand es weiß. Am besten für persönliche Notizen, Verkaufsgespräche oder wenn du keine Aufnahmeberechtigungen hast.</p>
+            <p><strong>Transkription ohne Bot benötigt?</strong> mono zeichnet lokal auf und schreibt das Transkript, dem Anruf tritt nichts bei. Gut für persönliche Notizen und Verkaufsgespräche.</p>
 
-            <p><strong>Kostenlos und keine Transkription benötigt?</strong> OBS Studio ist zuverlässig, erfordert aber Einrichtung und produziert rohe Dateien.</p>
+            <p><strong>Willst du testen, bevor du zahlst?</strong> Die kostenlose Testversion von mono hat kein Zeitlimit und behält jeweils eine Aufnahme.</p>
 
             <p><strong>M365-Lizenz und Transparenz ist in Ordnung?</strong> Die integrierte Teams-Aufnahme ist am einfachsten, wenn du der Organisator bist und alle die Aufnahme erwarten.</p>
 
-            <p><strong>Team mit CRM-Integrationsbedarf?</strong> Tools wie Fathom oder Otter.ai bieten Teamfunktionen und Integrationen, aber dein Audio geht an deren Server, und standardmäßig sieht jeder den Bot.</p>
+            <p><strong>Team mit CRM-Integrationsbedarf?</strong> Fathom und Otter.ai passen zu Teams, die mit einem CRM arbeiten. Standardmäßig sieht jeder den Bot.</p>
 
-            <p><strong>Aufnahme als Gast oder externer Teilnehmer?</strong> mono oder OBS sind deine einzigen Optionen — die integrierte Teams-Aufnahme ist für externe Benutzer nicht verfügbar.</p>
+            <p><strong>Aufnahme als Gast oder externer Teilnehmer?</strong> mono funktioniert auch für Gäste, weil es auf deinem eigenen Computer aufnimmt. Die integrierte Teams-Aufnahme ist für externe Benutzer nicht verfügbar.</p>
 
             <div class="cta"><span class="wm">mono</span><p class="desk-only"><b>Einmal $50, für immer deins.</b> Nimmt jeden Anruf unsichtbar auf, auf Windows und Mac. Kostenlos testen ohne Zeitlimit, jeweils eine Aufnahme.</p><a class="btn primary desk-only" href="/de/#download">Download</a><div class="mob-only ctamob"><p>Eine Desktop-App für Windows und Mac. Kostenlos testen ohne Zeitlimit, jeweils eine Aufnahme.</p><form class="sendlink" novalidate data-sendlink action="https://forms.mono-ai.uk/send-desktop-link" method="post"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail"><input type="hidden" name="name" value=""><button class="btn primary" type="submit">Link senden</button></form><p class="sent" role="status" hidden>Gesendet. Öffne ihn am Computer.</p></div></div>
 

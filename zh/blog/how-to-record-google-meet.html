@@ -14,7 +14,7 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="site"><header class="bnav"><a class="brandrow" href="/zh/" aria-label="mono 首页"><span class="eclipse"></span><span class="wm">mono</span></a><span class="sp"></span><a class="lnk" href="/zh/blog/">博客</a><a class="btn primary sm" href="/zh/#download">下载</a></header><main><article class="post"><a class="back" href="/zh/blog/">← 博客</a><header><span class="article-category">[指南]</span>
             <h1 class="article-title">如何在没有机器人的情况下录制Google Meet</h1>
-            <p class="article-meta">2026年2月23日 · 8分钟阅读 · 作者：Daniil Lefanov</p>
+            <p class="article-meta">2026年2月23日 · 更新于 2026年12月26日 · 8分钟阅读 · 作者：Daniil Lefanov</p>
             <p class="article-disclosure">声明：mono是我们的产品。我们将其纳入本指南并尽量保持公正，但您应该知道我们对此有利益关系。</p></header><div class="pbody"><p>Google Meet的内置录制需要付费Workspace帐户并通知所有人。Otter.ai和Fireflies等第三方工具默认作为可见机器人加入（桌面端可选无机器人模式）——并将您的音频上传到他们的云服务器进行处理。如果您注重隐私或厌倦了每月15-$20的订阅，有更好的选择。</p>
 
             <p>本指南比较了2026年录制Google Meet的五种方法，从免费工具到本地AI转录。我们将介绍每种方法的年度成本、您的数据去向以及哪种最适合不同需求。</p>
@@ -23,7 +23,7 @@
                 <p class="tldr-label">概要</p>
                 <ul>
                     <li><strong>最佳综合选择：</strong>mono——一次性$50（vs订阅96-$200/年），本地AI，无机器人，适用于任何应用</li>
-                    <li><strong>最佳免费选择：</strong>OBS Studio——无转录，需要设置</li>
+                    <li><strong>原始文件，无转录：</strong>OBS Studio，免费，需要设置</li>
                     <li><strong>云端替代：</strong>Krisp——$8/月（$96/年），云端转录，需要网络</li>
                     <li><strong>内置：</strong>Google Meet——仅Workspace，通知所有人</li>
                     <li><strong>仅字幕：</strong>Tactiq——$12/月，无实际音频录制</li>
@@ -209,17 +209,17 @@
 
             <h2>您应该使用哪种方法？</h2>
 
-            <p><strong>免费Google帐户+需要转录？</strong>mono（一次性$50）保持一切本地。Krisp（$8/月）提供带噪音消除的云端转录。</p>
+            <p><strong>免费Google帐户+需要转录？</strong>mono在您的计算机上生成转录。一次性$50，通话中没有机器人。</p>
 
-            <p><strong>免费Google帐户+不需要转录？</strong>OBS Studio可靠但需要初始设置。</p>
+            <p><strong>想先试用再付费？</strong>mono的免费试用不限时，每次保留一段录音。</p>
 
-            <p><strong>需要与Slack、HubSpot等集成？</strong>Krisp自动与生产力工具同步笔记。</p>
+            <p><strong>也用Zoom、Teams或Slack通话？</strong>mono能录下计算机上任何播放声音的应用。</p>
 
             <p><strong>有Workspace+不介意通知？</strong>Google的内置录制最简单——无需额外软件。</p>
 
-            <p><strong>只需要文本，不需要音频？</strong>Tactiq捕获字幕而不录制音频——适合注重隐私的情况。</p>
+            <p><strong>只需要文本，不需要音频？</strong>Tactiq把Meet的字幕保存为文本，不录制音频。</p>
 
-            <p><strong>视频录制：</strong>带屏幕录制的OBS Studio可同时捕获视频和音频。mono专注于带本地转录的音频。</p>
+            <p><strong>视频录制：</strong>带屏幕录制的OBS Studio可同时捕获视频和音频。mono录下声音，并生成转录和摘要。</p>
 
             <div class="cta"><span class="wm">mono</span><p class="desk-only"><b>一次 $50，永久归你。</b>在 Windows 和 Mac 上隐形录制每一次通话。免费试用不限时，每次保留一段录音。</p><a class="btn primary desk-only" href="/zh/#download">下载</a><div class="mob-only ctamob"><p>适用于 Windows 和 Mac 的桌面应用。免费试用不限时，每次保留一段录音。</p><form class="sendlink" novalidate data-sendlink action="https://forms.mono-ai.uk/send-desktop-link" method="post"><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="你的邮箱" aria-label="你的邮箱"><input type="hidden" name="name" value=""><button class="btn primary" type="submit">把链接发给我</button></form><p class="sent" role="status" hidden>已发送。请在电脑上打开。</p></div></div>
 
