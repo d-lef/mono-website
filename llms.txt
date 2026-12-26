@@ -7,15 +7,11 @@ Last updated: 26 December 2026
 ## Key facts
 - Price: $50 one-time payment, all updates included, full refund within 14 days
 - Free version: records one meeting in full, with transcript, summary and Ask
-- Platforms: Windows 10 and 11, macOS (Apple Silicon and Intel). No phone app
+- Platforms: Windows 10 and 11, macOS (Apple Silicon and Intel)
 - Works with any app that makes sound on the computer: Zoom, Microsoft Teams, Google Meet, Slack, Discord, WhatsApp, Telegram, Viber, calls in the browser, and in-person talks through the microphone
 - No bot joins the call and nothing appears in it. Recording laws differ by country; asking for consent where needed is up to the user
 - Transcription, summaries and questions run on the computer. On a lighter computer the user can choose free or paid online AI with their own key; then the text goes to that AI provider
 - Files: each meeting is a Markdown note plus the audio, in a folder on the user's disk
-- Speakers: the transcript marks "You" and "Others". It does not name each person
-
-## When mono is not the right choice
-- You need every speaker named, a phone app, a shared team workspace or CRM updates
 
 ## Comparisons (prices checked December 2026)
 - AI meeting recorders in 2027, local and cloud: https://mono-ai.uk/blog/ai-meeting-recorders-2027
