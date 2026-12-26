@@ -735,6 +735,7 @@ img,svg{display:block;max-width:100%}
 .consent.in{opacity:1;transform:none}
 .consent[hidden]{display:none}
 .consent .cbtns{display:flex;align-items:center;gap:16px}
+.consent p a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .consent .cno{font-size:13px;color:var(--text-2);padding:6px 0}
 @media (hover:hover) and (pointer:fine){.consent .cno:hover{color:var(--text)}}
 @media (max-width:520px){.v-files .crumb .ct{display:none}.v-files .crumb{gap:5px;padding:9px 12px}.vt{max-width:100%;flex-wrap:wrap;justify-content:center}.vt button{padding:6px 9px}}
