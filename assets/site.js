@@ -89,7 +89,7 @@
       [{c:'on-call',d:1500},{c:'on-call pill-any pill-found',d:2400}],
       [{c:'on-call pill-any pill-rec',d:3200}],
       [{c:'on-call pill-any pill-rec pill-notes',d:3800,type:1}],
-      [{c:'pill-any pill-saved',d:2000},{c:'pill-any pill-ready',d:1400},{c:'on-app',d:5600}],
+      [{c:'pill-any pill-saved',d:2000},{c:'pill-any pill-ready',d:1400},{c:'on-app',d:4200},{c:'on-app tr',d:2600}],
       [{c:'on-app ask',d:6200}]
     ];
     var scenes=[],stepStart=[],stepEnd=[],T=0;
