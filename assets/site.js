@@ -265,7 +265,7 @@
   var stu=document.getElementById('student');
   if(stu&&stu.showModal){
     var sf=stu.querySelector('[data-stuform]'),ss=sf.querySelector('.stustatus'),sb=sf.querySelector('button[type=submit]');
-    document.querySelectorAll('[data-student]').forEach(function(b){b.addEventListener('click',function(){ss.textContent='';sf._busy=false;sf._gate();stu.showModal()})});
+    document.querySelectorAll('[data-student]').forEach(function(b){b.addEventListener('click',function(){ss.textContent='';sf._busy=false;sf._gate();stu.showModal();stu.focus()})});
     stu.querySelector('[data-stuclose]').addEventListener('click',function(){stu.close()});
     stu.addEventListener('click',function(e){if(e.target===stu)stu.close()});
     sf.addEventListener('submit',function(e){
